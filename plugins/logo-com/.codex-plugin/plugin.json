@@ -1,6 +1,6 @@
 {
   "name": "logo-com",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "description": "Create and browse logos, inspect colors, fonts and downloads, and read your LOGO.com account, domain health and website status. Generate one to four draft logo designs using existing AI credits. Account summaries work on free plans. Logo tools require premium access; domain and website details require a premium plan (including an active trial) for the selected organization. Website publishing, DNS changes, subscription changes and credit purchases are not supported.",
   "author": {
     "name": "LOGO.com",
@@ -95,7 +95,7 @@
         "commerce_description": "The plugin does not sell products, start subscriptions, purchase credits or process payments. Account summaries work on free plans. Logo tools require premium access; domain and website detail tools require a premium plan (including an active trial) for the selected organization. Logo generation consumes existing AI credits."
       },
       "publication": {
-        "release_notes": "Use an existing Link in Bio site for the website review case and demo instead of requiring an owned domain or Gen website. Clarify that active premium trials qualify for domain and website detail access. Keep five positive and three negative cases, including one-design and four-design logo generation. Domain tools remain available but are outside this recording scenario."
+        "release_notes": "Fix connecting from ChatGPT: sign-in now completes for clients that request only identity scopes, which is where the previous review could not connect. A LOGO.com connection is one permission that covers all eight tools, bound to the organization shown at sign-in; there are no separate logo and account permissions. The listing and the five positive and three negative review cases are unchanged from 0.1.4."
       }
     }
   }
