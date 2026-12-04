@@ -61,7 +61,7 @@ Each prompt must work on the reviewer's account, which is a fresh premium accoun
 ### Company and authentication
 
 - **Company:** LOGO.com, https://logo.com. Enter the primary contact for review updates only in the portal.
-- **Authentication:** OAuth with dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata and the `logos` scope. The authorization server at `https://logo.com` supports S256 PKCE.
+- **Authentication:** OAuth with dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata. It names no scope, because a connection covers every tool. The authorization server at `https://logo.com` supports S256 PKCE.
 - **Redirect URIs the authorization server must accept** ([authentication](https://claude.com/docs/connectors/building/authentication)):
   - `https://claude.ai/api/mcp/auth_callback` for claude.ai, the desktop and mobile apps, and Cowork.
   - `http://localhost/callback` and `http://127.0.0.1/callback` on any port, for Claude Code.

@@ -54,7 +54,7 @@ Each one needs a LOGO.com premium plan. Prompts 3 and 4 use AI credits.
 
 ## Sign-in
 
-The server signs users in with OAuth and dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata and the `logos account:read` scope. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to `mcp.json`. [MCP in Cursor](https://cursor.com/docs/mcp)
+The server signs users in with OAuth and dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata. Since 2026-12-04 it names no scope, because a connection covers every tool. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to `mcp.json`. [MCP in Cursor](https://cursor.com/docs/mcp)
 
 ### Redirect URIs
 
@@ -77,6 +77,8 @@ On 2026-10-09, Cursor 3.24.9 on macOS loaded the plugin against a local stand-in
   "scope": "logos account:read"
 }
 ```
+
+That request was recorded before 2026-12-04, when the server had those two scopes. The server now drops scope names it doesn't have at registration and sign-in, so a client that still sends them connects.
 
 It didn't include the `cursor://` URI. The same app also contains these redirect URIs, which the docs don't mention:
 

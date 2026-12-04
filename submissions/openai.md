@@ -1,6 +1,6 @@
 # LOGO.com OpenAI review materials
 
-Status: package materials updated on 2026-10-30 for a Link in Bio-only website review scenario. These changes have not been uploaded or submitted. Direct generation checks now complete, but visual brief adherence and full host review remain unresolved.
+Status: version 0.1.6 prepared on 2026-12-04 for resubmission, after OpenAI rejected 0.1.5 because the reviewer could not connect. The server fix is live and a fresh ChatGPT connection has signed in and called tools. This package has not been uploaded or submitted. The demo recording URL and anything else added to the submitted 0.1.5 outside this repository still have to be carried over.
 
 The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the source of truth for listing copy, five positive cases, three negative cases, the commerce description, and release notes. Review metadata lives under `extensions.com.openai.review`; release notes live under `extensions.com.openai.publication`. The package retains the supported Codex manifest layout.
 
@@ -9,7 +9,7 @@ The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the sourc
 | Field | Value |
 | --- | --- |
 | Plugin identifier | `logo-com` |
-| Package version | `0.1.4` |
+| Package version | `0.1.6` |
 | Display name | LOGO.com |
 | Subtitle | Logos, domains & account |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
@@ -111,7 +111,29 @@ Add the verified recording URL as `extensions.com.openai.review.demo_recording_u
 - Confirm the server sets `readOnlyHint`, `destructiveHint` and `openWorldHint` explicitly on every tool, as in the table under Capabilities and limits.
 - Confirm the message free accounts get doesn't promote an upgrade or link to checkout. Only a link to an informational plans page is allowed. [Guidelines](https://developers.openai.com/plugins/plugin-guidelines)
 - After the server fix, recheck all eight live tool schemas, annotations, OAuth metadata, UI metadata and server instructions against this package. Package wording cannot override server-owned definitions.
-- Version 0.1.4 contains the Link in Bio case update. The personal browser directory still showed cloud package 0.1.1 with a desktop-only launch option during preflight. Verify the portal draft and imported fields before upload; the directory entry does not establish the current submission draft state.
+- Version 0.1.4 contains the Link in Bio case update, and 0.1.6 carries it unchanged. Verify the portal draft and imported fields before upload; the directory entry does not establish the current submission draft state.
+
+## Review history
+
+| Date | Version | Outcome |
+| --- | --- | --- |
+| 2026-12-04 | 0.1.5 | Rejected under guideline 1.2a, "Plugins must behave predictably and reliably". The reviewer could not establish the MCP connection through either the developer-provided URL or the app URL. |
+
+Cause: ChatGPT asks the authorization server only for identity scopes (`openid`, `email`, `profile`, `offline_access`). The server then required one of two scopes of its own to bind the user's organization, so sign-in and consent succeeded and the token request was refused. Nothing in the package was wrong.
+
+Fix, in the server on 2026-12-04: the two scopes were removed. A connection is one permission that covers all eight tools and is bound to the organization shown at sign-in. The 401 challenge and the protected resource metadata name no scope. On the same day a fresh ChatGPT connection added by server URL signed in on the first attempt and ran `get_account`, `list_logos` and `generate_logos`.
+
+Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped because it was submitted from outside this repository.
+
+### Resubmitting
+
+1. Carry over anything the submitted 0.1.5 had that this repository lacks, starting with `extensions.com.openai.review.demo_recording_url`. This repository went from 0.1.4 to 0.1.6.
+2. Upload the 0.1.6 ZIP. Under **MCPs**, read the saved authentication settings before connecting; OpenAI warns that an existing client registration can lock credential changes.
+3. **Reconnect** with the reviewer account. The connection saved with 0.1.5 predates the fix and its sign-in no longer holds.
+4. **Rescan** the tools. Each tool's `securitySchemes` changed with the fix, and submission needs a current scan.
+5. Confirm the reviewer account still signs in without a code, a magic link or MFA.
+6. Open the plugin through its own install link, not only by server URL, sign in, and run P1 and P2. That route was the one the reviewer used and has not been seen working since the fix.
+7. Submit for review.
 
 ## Package and portal handoff
 
