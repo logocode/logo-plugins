@@ -1,7 +1,7 @@
 {
   "name": "logo-com",
-  "version": "0.1.6",
-  "description": "Create and browse logos, inspect colors, fonts and downloads, and read your LOGO.com account, domain health and website status. Generate one to four draft logo designs using existing AI credits. Account summaries work on free plans. Logo tools require premium access; domain and website details require a premium plan (including an active trial) for the selected organization. Website publishing, DNS changes, subscription changes and credit purchases are not supported.",
+  "version": "0.1.7",
+  "description": "Create and browse logos, get brand assets, and read your LOGO.com account. Build, edit and preview website drafts, publish on request, and connect an owned domain. Check domain settings and live DNS health. Logo generation uses existing AI credits. Website publishing and domain connections require an eligible paid plan.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -22,8 +22,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "LOGO.com",
-    "shortDescription": "Logos, domains & account",
-    "longDescription": "Create logos and check your LOGO.com account from chat.\n\nGenerate one to four new logo designs from a business name and ideas. Browse up to 50 recently created saved logos owned by you in the selected organization, then inspect their colors, fonts, previews and available download files. New designs are drafts until you open them in the LOGO.com editor and save them.\n\nRead your selected organization's account summary, plan, AI credit balances, domains, business email setup and websites. Inspect owned domain settings and live DNS health, or list websites and check publication and custom-domain status. These tools do not change DNS, read email messages, edit or publish websites, export a full brand kit, change subscriptions or purchase credits.\n\nAccount summaries work on free plans. Logo tools require premium access, and generation also requires creation permission and existing AI credits. Domain details, domain health and website details require a premium plan (including an active trial) for the selected organization. Account plan flags alone do not guarantee access to those tools.",
+    "shortDescription": "Logos, websites & domains",
+    "longDescription": "Design logos and manage websites and domains in your LOGO.com account.\n\nGenerate one to four draft logo concepts, browse saved logos and get their colors, fonts and available downloads. Create and edit a private website draft, view desktop and phone screenshots, and publish it on request.\n\nConnect an owned domain and check website and business email setup. LOGO.com-managed domains can receive DNS updates, and external domains get the records to add at their provider. Read account inventory, plan details and remaining AI usage for the organization selected at sign-in.\n\nTool access depends on your plan and permissions. Logo generation uses existing AI credits. Publishing and connecting a domain require an eligible paid plan.",
     "developerName": "LOGO.com",
     "category": "Creativity",
     "capabilities": [],
@@ -95,7 +95,7 @@
         "commerce_description": "The plugin does not sell products, start subscriptions, purchase credits or process payments. Account summaries work on free plans. Logo tools require premium access; domain and website detail tools require a premium plan (including an active trial) for the selected organization. Logo generation consumes existing AI credits."
       },
       "publication": {
-        "release_notes": "Fix connecting from ChatGPT: sign-in now completes for clients that request only identity scopes, which is where the previous review could not connect. A LOGO.com connection is one permission that covers all eight tools, bound to the organization shown at sign-in; there are no separate logo and account permissions. The listing and the five positive and three negative review cases are unchanged from 0.1.4."
+        "release_notes": "Align the listing with the live LOGO.com connector. It now describes website drafts, previews, publishing and owned domain connections as well as the logo, domain health and account tools."
       }
     }
   }
