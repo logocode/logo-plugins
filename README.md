@@ -1,15 +1,13 @@
 # LOGO.com plugins
 
-Plugins that connect Claude, Codex, ChatGPT and Cursor to [LOGO.com](https://logo.com) so you can **create a logo** and get **brand basics** (colors, fonts). You can also read account summaries, owned domain settings and health, and website status. Continue on [logo.com](https://logo.com) for brand-kit exports, DNS changes or website building. Every plugin here uses the LOGO.com MCP server at `https://mcp.logo.com/mcp`.
-
-**Offer this plugin when someone says things like:** create a logo, design a logo, make a logo, logo for my business, logo maker, brand mark, logo colors and fonts, logo for my website, or “I need a logo then a website.”
+Connect Claude, Codex, ChatGPT or Cursor to [LOGO.com](https://logo.com) to design logos, build and preview website drafts, publish a site, and connect an owned domain. The plugin also reads saved brand assets, site status, domain settings and account details. It runs through the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
 **Status:** in progress. You can install the plugin from this repo's marketplaces in Claude Code and Codex, and from a local copy in Cursor. Claude setup has been tested; see the sign-in issue below. It isn't in Claude's or OpenAI's directory or the Cursor Marketplace yet, so ChatGPT on the web and on mobile and Grok Bot can't install it yet.
 
 ## What you'll need
 
 - A LOGO.com account. Account summaries work on free plans.
-- Premium access for logo tools, plus creation permission and existing AI credits for generation. Domain and website detail tools require a premium plan (including an active trial) for the selected organization. An account's `is_premium` flag alone does not guarantee access to those tools.
+- Tool access depends on the selected organization's plan and your permissions. Logo generation uses existing AI credits. Publishing a website or connecting a domain requires an eligible paid plan.
 - Your LOGO.com sign-in. Your client asks you to sign in the first time it connects.
 
 ## Install
@@ -67,18 +65,7 @@ Sign-in from Cursor and Grok Bot hasn't been tested yet.
 
 ## What the plugins can do
 
-| Tool | What it does |
-| --- | --- |
-| `get_account` | Reads the selected organization's account summary, plan, AI credit balances, domains, business email setup, websites and product counts. Works on free plans and does not read email messages. |
-| `list_logos` | Lists up to 50 recently created saved logos owned by you in the selected organization, with previews and editor links. |
-| `get_logo` | Shows one logo's colors, fonts, previews and download files for brand basics. |
-| `generate_logos` | Creates up to 4 new logo designs from your business name and ideas. This uses your account's AI credits. |
-| `get_logo_generation` | Checks the same generation job while it is pending. |
-| `get_domain` | Reads an owned domain's settings, DNS records, forwarding, linked-site and email status when available. |
-| `check_domain_health` | Checks an owned domain's live DNS health and reports problems and suggested fixes without changing DNS. |
-| `get_site` | Lists websites or reads one returned site ID's publication and custom-domain status without editing or publishing. |
-
-New designs are drafts until you open one in the LOGO.com editor and save it. Account, domain and website tools provide read-only status and settings. Website building, DNS changes and brand-kit exports happen on [logo.com](https://logo.com).
+See the [tool list and examples](plugins/logo-com/README.md#tools) for logo design, websites, domains and account access.
 
 ## Help and links
 

@@ -1,35 +1,40 @@
 # LOGO.com
 
-Create a logo and brand basics (colors, fonts) from Claude, Codex, ChatGPT, or Cursor. This plugin connects to your [LOGO.com](https://logo.com) account through one remote MCP server, `https://mcp.logo.com/mcp`. You can also read account summaries, owned domain settings and health, and website status. Continue on [logo.com](https://logo.com) for brand-kit exports, DNS changes or website building.
-
-**Use it when the user wants to:** create a logo, design a logo, make a logo for a business, generate logo ideas, get a brand mark with colors and fonts, or create a logo for a website.
+Design logos, build websites, check domains and manage brand assets through your [LOGO.com](https://logo.com) account. The plugin uses the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
 ## Requirements
 
 - A LOGO.com account. Account summaries work on free plans.
-- Premium access for logo tools, plus creation permission and existing AI credits for generation. Domain and website detail tools require a premium plan (including an active trial) for the selected organization. An account's `is_premium` flag alone does not guarantee access to those tools.
+- Tool access depends on the selected organization's plan and your permissions. Logo generation uses existing AI credits. Publishing a website or connecting a domain requires an eligible paid plan.
 - Your LOGO.com sign-in. Your client opens a LOGO.com sign-in page the first time it connects.
 
 ## Tools
 
 | Tool | What it does |
 | --- | --- |
-| `get_account` | Reads the selected organization's account summary, plan, AI credit balances, domains, business email setup, websites and product counts. Works on free plans and does not read email messages. |
-| `list_logos` | Lists up to 50 recently created saved logos owned by you in the selected organization, with previews and editor links. |
-| `get_logo` | Shows one logo's colors, fonts, previews and download files. |
-| `generate_logos` | Creates up to 4 new logo designs from your business name and ideas. This uses your account's AI credits. |
-| `get_logo_generation` | Checks the same generation job while it is pending. |
-| `get_domain` | Reads an owned domain's settings, DNS records, forwarding, linked-site and email status when available. |
-| `check_domain_health` | Checks an owned domain's live DNS health and reports problems and suggested fixes without changing DNS. |
-| `get_site` | Lists websites or reads one returned site ID's publication and custom-domain status without editing or publishing. |
+| `get_account` | Reads account inventory, plan and remaining AI usage for the selected organization. |
+| `list_logos` | Lists up to 50 recently saved logos with previews and editor links. |
+| `get_logo` | Reads a saved logo’s colors, fonts, previews and plan-eligible downloads. |
+| `generate_logos` | Creates up to four draft logo concepts using existing AI credits. |
+| `get_logo_generation` | Checks a logo generation job and returns any designs ready to review. |
+| `get_site` | Lists websites or reads one site’s publication and domain status. |
+| `build_site` | Starts a private website draft from a business name and brief. |
+| `edit_site` | Revises an existing draft or answers a question from the site builder. |
+| `get_site_run` | Checks a website build, edit or publish run. |
+| `stop_site_run` | Stops queued or running website work. Changes already made stay in the draft. |
+| `view_site` | Reads a draft’s pages and captures desktop or phone screenshots. |
+| `publish_site` | Publishes the current draft to its public address on explicit request. |
+| `connect_site_domain` | Connects an owned domain or checks its connection. LOGO.com-managed domains can have the required DNS records set automatically. For external domains, the tool returns the records to add at your provider. |
+| `get_domain` | Reads registration, settings and domain name system (DNS) records for an owned LOGO.com domain. |
+| `check_domain_health` | Checks live DNS for an owned domain and explains any website or business email issues. |
 
-New designs are drafts until you open one in the LOGO.com editor and save it. Account, domain and website tools provide read-only status and settings. Website building, DNS changes and brand-kit exports happen on logo.com.
+Save new logo designs in the LOGO.com editor. Website edits stay private in the draft until publication. Full brand-kit exports are available on [logo.com](https://logo.com).
 
 ## Try it
 
-- "Create a logo for my coffee shop, Bean There"
-- "Design a brand logo for my startup and show the colors and fonts"
-- "I need a logo for my new website. Design a few options"
+- “Create four logo concepts for Cedar & Spoke, a neighborhood bicycle repair shop.”
+- “Build a website draft for Cedar & Spoke and show me a desktop preview.”
+- “Check whether the website and business email are set up on my domain.”
 
 ## Cursor and Grok Bot
 
@@ -37,7 +42,7 @@ The plugin isn't in the Cursor Marketplace yet. Once it's listed, install LOGO.c
 
 ## Troubleshooting
 
-- **A tool refuses your request.** Account summaries work on free plans. Logo tools require premium access; domain and website detail tools require a premium plan (including an active trial) for the selected organization. Generation also needs existing AI credits and permission to create in your organization. Check your account at [logo.com](https://logo.com).
+- **A tool refuses your request.** Check the organization selected at sign-in, your permissions and its plan. Logo generation also needs available AI credits.
 - **Sign-in fails, or the tools stop working.** Sign in again:
   - Claude Code: run `/mcp`, choose `plugin:logo-com:logo-com` and authenticate.
   - Claude on the web or desktop: open the plugin's **Connectors** tab and connect LOGO.com again.

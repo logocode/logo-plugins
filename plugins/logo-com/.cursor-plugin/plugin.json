@@ -1,8 +1,8 @@
 {
   "name": "logo-com",
   "displayName": "LOGO.com",
-  "version": "0.1.6",
-  "description": "Create and browse logos, inspect colors, fonts and downloads, and read your LOGO.com account, domain health and website status. Generate one to four draft logo designs using existing AI credits. Account summaries work on free plans. Logo tools require premium access; domain and website details require a premium plan (including an active trial) for the selected organization. Website publishing, DNS changes, subscription changes and credit purchases are not supported.",
+  "version": "0.1.7",
+  "description": "Create and browse logos, get brand assets, and read your LOGO.com account. Build, edit and preview website drafts, publish on request, and connect an owned domain. Check domain settings and live DNS health. Logo generation uses existing AI credits. Website publishing and domain connections require an eligible paid plan.",
   "author": {
     "name": "LOGO.com"
   },
