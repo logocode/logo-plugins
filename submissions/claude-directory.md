@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: draft materials prepared on 2026-10-07. Not submitted or ready for review yet.
+Status: the MCP connector listing is saved as a draft in the portal and not yet submitted. The connector section below matches the portal as of 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
@@ -15,48 +15,43 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 | Field | Limit | Value |
 | --- | --- | --- |
 | Server name | 100 characters | LOGO.com |
-| One-liner | 200 characters | Browse your LOGO.com logos and create new logo designs from a chat. |
-| Categories | 1 to 5 | Design. The allowed list isn't published, so pick the closest match in the portal. |
+| One-liner | 200 characters | LOGO.com is where your brand lives. Manage your logos, websites, domains, and brand assets from Claude. |
+| Categories | 1 to 5 | Creative, Sales and marketing |
 | Documentation URL | | https://github.com/logocode/logo-plugins/tree/main/plugins/logo-com |
 | Privacy policy URL | | https://logo.com/privacy-policy |
-| Support contact | | https://help.logo.com |
-| Icon | | `plugins/logo-com/assets/logo.png`, 180 x 180 PNG |
+| Support contact | | https://help.logo.com/ |
+| Icon | | https://cdn.logo.com/claude-directory/logo-com-app-mark-blue.svg |
 | URL slug | Permanent once published | `logo-com`, to match the plugin name |
 
-Description (up to 2,000 characters):
-
-> Connect your LOGO.com account to look through your logos and create new logo designs without leaving the chat.
->
-> Ask for your most recent logos to see previews and links to open each one in the LOGO.com editor. Open a logo to see its colors, fonts and download files. Describe your business, with an optional slogan, industry, style, colors and icon idea, and get up to four new logo designs.
->
-> New designs are drafts until you open one in the LOGO.com editor and save it. Creating designs uses your account's AI credits.
->
-> Requires a LOGO.com premium plan.
+Description (up to 2,000 characters): the portal holds the current text, 821 characters. It covers saved logos and brand assets, new logo concepts, website drafts, previews and publishing, domain connection and health checks, and account, plan and credits, and ends with signing in and choosing an organization.
 
 ### Use cases
 
-- **Primary use cases:** reviewing your existing logos and their brand details (colors, fonts, downloads), and creating new logo designs from a short brief.
-- **Before connecting:** a LOGO.com account on a premium plan. The tools refuse requests from free accounts.
+- **Primary use cases:** browsing saved logos and their brand assets, building and previewing a website draft, and checking a domain's website and business email setup.
+- **Before connecting:** a LOGO.com account. Account summaries work on free plans. Logo generation uses existing AI credits, and publishing or connecting a domain needs an eligible paid plan.
 - **Reads or writes:** both.
 
-| Tool | Reads or writes | Expected annotations |
+| Tool | Reads or writes | Annotations |
 | --- | --- | --- |
-| `list_logos` | Reads the user's logos | `title`, `readOnlyHint: true` |
-| `get_logo` | Reads one logo's details and download links | `title`, `readOnlyHint: true` |
-| `get_logo_generation` | Reads the status of a design job | `title`, `readOnlyHint: true` |
-| `generate_logos` | Creates draft designs and uses AI credits. Deletes and overwrites nothing. | `title`, `readOnlyHint: false`, `destructiveHint: false` |
+| `get_account`, `list_logos`, `get_logo`, `get_logo_generation`, `get_site`, `get_domain` | Read | `readOnlyHint: true` |
+| `check_domain_health` | Reads live public DNS | `readOnlyHint: true`, `openWorldHint: true` |
+| `get_site_run`, `view_site` | Read a draft and its runs | `readOnlyHint: true` |
+| `generate_logos` | Creates draft designs and uses AI credits | `readOnlyHint: false`, `destructiveHint: false` |
+| `build_site`, `edit_site`, `stop_site_run` | Change a private draft | `readOnlyHint: false`, `destructiveHint: false` |
+| `publish_site` | Puts the draft live on request | `destructiveHint: true`, `openWorldHint: true` |
+| `connect_site_domain` | Sets a managed domain's records, replacing what the address pointed to | `destructiveHint: true`, `openWorldHint: true` |
 
-The portal syncs tools from the server and flags any without a `title` or the applicable hint. Fix flags in the server, not here. [Review criteria](https://claude.com/docs/connectors/building/review-criteria)
+Every tool has a `title`. Annotations come from the server, so fix flags there, not here. After a server change, press **Sync from server** and **Update the copy reviewers see** in the portal. [Review criteria](https://claude.com/docs/connectors/building/review-criteria)
 
 ### Example prompts
 
-The directory policy asks for at least three working examples. [Policy 3E](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
+The directory policy asks for at least three working examples. [Policy 3E](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) The portal pairs these with the carousel screenshots:
 
-1. Show me my most recent logos.
-2. What colors and fonts does my latest logo use?
-3. Design a logo for my coffee shop, Bean There.
+1. Can you show me my saved logos and pull up the colors, fonts, and download files?
+2. Can you draft a website for Cedar & Spoke, a neighborhood bike repair shop, and show me a preview before it goes live?
+3. Can you check the domain connected to my website and tell me whether my website and business email are set up correctly?
 
-Each prompt must work on the reviewer's account, which is a fresh premium account with sample logos.
+All three were run on the reviewer account on 2026-12-15, along with every tool.
 
 ### Company and authentication
 
@@ -134,12 +129,9 @@ A plugin with only a connector is complete, but the docs say most product plugin
 
 ## Remaining before submission
 
-- Confirm every tool's `title` and hints in the server. This repo can't see the tool definitions without signing in.
-- Confirm the authorization server accepts the claude.ai and loopback redirect URIs above. Signing in once from claude.ai and once from Claude Code proves both.
-- Run the three example prompts and every tool on the reviewer account.
-- Prepare the reviewer account and enter its details only in the portal.
-- Settle PR #3 so the README and `plugin.json` the form reads are final. Then copy the final listing copy into this file.
-- Confirm the privacy policy covers this integration's data practices before making the acknowledgements.
+- Remove the six `migration-test` DNS records from the reviewer account's domain, which predate it.
+- After the server's annotation change deploys, press **Sync from server** and **Update the copy reviewers see**.
+- Settle PR #3 before submitting the plugin bundle, so the README and `plugin.json` the form reads are final.
 - Choose the slug. It can't change after publishing.
 
 ## Review outcome
