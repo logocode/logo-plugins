@@ -24,7 +24,7 @@ Design logos, build websites, check domains and manage brand assets through your
 | `stop_site_run` | Stops queued or running website work. Changes already made stay in the draft. |
 | `view_site` | Reads a draft’s pages and captures desktop or phone screenshots. |
 | `publish_site` | Publishes the current draft to its public address on explicit request. |
-| `connect_site_domain` | Connects an owned domain or checks its connection. LOGO.com-managed domains can have the required DNS records set automatically. For external domains, the tool returns the records to add at your provider. |
+| `connect_site_domain` | Connects an owned domain or checks its connection. For a LOGO.com-managed domain, it sets the records the website needs, replacing what that address pointed to, and a `www` address also forwards the root domain to it. For external domains, the tool returns the records to add at your provider. |
 | `get_domain` | Reads registration, settings and domain name system (DNS) records for an owned LOGO.com domain. |
 | `check_domain_health` | Checks live DNS for an owned domain and explains any website or business email issues. |
 
