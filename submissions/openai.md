@@ -1,6 +1,6 @@
 # LOGO.com OpenAI review materials
 
-Status: version 0.1.6 prepared on 2026-12-04 for resubmission, after OpenAI rejected 0.1.5 because the reviewer could not connect. The server fix is live and a fresh ChatGPT connection has signed in and called tools. This package has not been uploaded or submitted. The demo recording URL and anything else added to the submitted 0.1.5 outside this repository still have to be carried over.
+Status: LOGO.com is live in ChatGPT at https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7. Which package version OpenAI published isn't recorded here. Version 0.1.8 changes the website URL to https://logo.com/mcp, and reaches the listing only once it's uploaded and approved in OpenAI's portal. When uploading, carry over the demo recording URL and anything else entered in the portal outside this repository.
 
 The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the source of truth for listing copy, five positive cases, three negative cases, the commerce description, and release notes. Review metadata lives under `extensions.com.openai.review`; release notes live under `extensions.com.openai.publication`. The package retains the supported Codex manifest layout.
 

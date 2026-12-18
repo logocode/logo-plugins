@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: the MCP connector listing is saved as a draft in the portal and not yet submitted. The connector section below matches the portal as of 2026-12-16.
+Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The connector section below matches the portal as of 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
