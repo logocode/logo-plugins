@@ -1,12 +1,12 @@
 {
   "name": "logo-com",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Create and browse logos, get brand assets, and read your LOGO.com account. Build, edit and preview website drafts, publish on request, and connect an owned domain. Check domain settings and live DNS health. Logo generation uses existing AI credits. Website publishing and domain connections require an eligible paid plan.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
   },
-  "homepage": "https://github.com/logocode/logo-plugins",
+  "homepage": "https://logo.com/mcp",
   "repository": "https://github.com/logocode/logo-plugins",
   "license": "MIT",
   "keywords": [
@@ -27,7 +27,7 @@
     "developerName": "LOGO.com",
     "category": "Creativity",
     "capabilities": [],
-    "websiteURL": "https://logo.com",
+    "websiteURL": "https://logo.com/mcp",
     "supportURL": "https://help.logo.com",
     "privacyPolicyURL": "https://logo.com/privacy-policy",
     "termsOfServiceURL": "https://logo.com/terms-and-conditions",
@@ -95,7 +95,7 @@
         "commerce_description": "The plugin does not sell products, start subscriptions, purchase credits or process payments. Account summaries work on free plans. Logo tools require premium access; domain and website detail tools require a premium plan (including an active trial) for the selected organization. Logo generation consumes existing AI credits."
       },
       "publication": {
-        "release_notes": "Align the listing with the live LOGO.com connector. It now describes website drafts, previews, publishing and owned domain connections as well as the logo, domain health and account tools."
+        "release_notes": "Link the listing to logo.com/mcp, the LOGO.com page that explains what the connector does and how to set it up in each app."
       }
     }
   }

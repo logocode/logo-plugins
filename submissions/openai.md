@@ -14,14 +14,14 @@ The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the sourc
 | Subtitle | Logos, domains & account |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
 | Category | Creativity; confirm the portal accepts it |
-| Website | https://logo.com |
+| Website | https://logo.com/mcp |
 | Support | https://help.logo.com |
 | Privacy policy | https://logo.com/privacy-policy |
 | Terms | https://logo.com/terms-and-conditions |
 | MCP endpoint | https://mcp.logo.com/mcp |
 | Icon | `assets/logo.png`, 180 x 180 PNG |
 
-The four public URLs were opened on 2026-10-29 and contain the corresponding LOGO.com pages. The privacy policy describes brand inputs, AI processing, service providers, and operational logs. Confirm that published policies cover the integration's actual practices before making the portal attestations.
+The four public URLs were opened on 2026-10-29 and contain the corresponding LOGO.com pages. From 0.1.8 the website is https://logo.com/mcp, the page that explains the connector and its setup. The privacy policy describes brand inputs, AI processing, service providers, and operational logs. Confirm that published policies cover the integration's actual practices before making the portal attestations.
 
 ## Capabilities and limits
 
