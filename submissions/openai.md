@@ -1,6 +1,6 @@
 # LOGO.com OpenAI review materials
 
-Status: version 0.1.6 prepared on 2026-12-04 for resubmission, after OpenAI rejected 0.1.5 because the reviewer could not connect. The server fix is live and a fresh ChatGPT connection has signed in and called tools. This package has not been uploaded or submitted. The demo recording URL and anything else added to the submitted 0.1.5 outside this repository still have to be carried over.
+Status: LOGO.com is live in ChatGPT at https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7. Which package version OpenAI published isn't recorded here. Version 0.1.8 changes the website URL to https://logo.com/mcp, and reaches the listing only once it's uploaded and approved in OpenAI's portal. When uploading, carry over the demo recording URL and anything else entered in the portal outside this repository.
 
 The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the source of truth for listing copy, five positive cases, three negative cases, the commerce description, and release notes. Review metadata lives under `extensions.com.openai.review`; release notes live under `extensions.com.openai.publication`. The package retains the supported Codex manifest layout.
 
@@ -14,14 +14,14 @@ The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) is the sourc
 | Subtitle | Logos, domains & account |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
 | Category | Creativity; confirm the portal accepts it |
-| Website | https://logo.com |
+| Website | https://logo.com/mcp |
 | Support | https://help.logo.com |
 | Privacy policy | https://logo.com/privacy-policy |
 | Terms | https://logo.com/terms-and-conditions |
 | MCP endpoint | https://mcp.logo.com/mcp |
 | Icon | `assets/logo.png`, 180 x 180 PNG |
 
-The four public URLs were opened on 2026-10-29 and contain the corresponding LOGO.com pages. The privacy policy describes brand inputs, AI processing, service providers, and operational logs. Confirm that published policies cover the integration's actual practices before making the portal attestations.
+The four public URLs were opened on 2026-10-29 and contain the corresponding LOGO.com pages. From 0.1.8 the website is https://logo.com/mcp, the page that explains the connector and its setup. The privacy policy describes brand inputs, AI processing, service providers, and operational logs. Confirm that published policies cover the integration's actual practices before making the portal attestations.
 
 ## Capabilities and limits
 

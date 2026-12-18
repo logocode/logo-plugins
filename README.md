@@ -2,7 +2,7 @@
 
 Connect Claude, Codex, ChatGPT or Cursor to [LOGO.com](https://logo.com) to design logos, build and preview website drafts, publish a site, and connect an owned domain. The plugin also reads saved brand assets, site status, domain settings and account details. It runs through the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
-**Status:** in progress. You can install the plugin from this repo's marketplaces in Claude Code and Codex, and from a local copy in Cursor. Claude setup has been tested; see the sign-in issue below. It isn't in Claude's or OpenAI's directory or the Cursor Marketplace yet, so ChatGPT on the web and on mobile and Grok Bot can't install it yet.
+**Status:** in progress. LOGO.com is listed in [Claude's directory](https://claude.ai/directory/logo-com) and in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). You can also install the plugin from this repo's marketplaces in Claude Code and Codex, and from a local copy in Cursor. Claude setup has been tested; see the sign-in issue below. It isn't in the Cursor Marketplace yet, so Grok Bot can't install it yet. Setup for every app is also on [logo.com/mcp](https://logo.com/mcp).
 
 ## What you'll need
 
@@ -29,7 +29,7 @@ Claude setup has been tested. Google and email-code sign-in can currently send u
 2. Install **LOGO.com** from that marketplace.
 3. Open the plugin's **Connectors** tab, connect LOGO.com and sign in.
 
-A listing in Claude's directory isn't available yet.
+You can also add LOGO.com from its [listing in Claude's directory](https://claude.ai/directory/logo-com).
 
 ### Codex
 
@@ -45,7 +45,7 @@ The sign-in step, `codex mcp login logo-com`, isn't verified yet. Codex finds th
 
 ### ChatGPT
 
-Not available yet. ChatGPT will offer the plugin once it's published in OpenAI's plugin directory. Until then, the ChatGPT desktop app can read this repo's marketplace from a local clone, but we haven't tested that.
+Open [LOGO.com in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7), add it, and sign in to LOGO.com when asked.
 
 ### Cursor and Grok Bot
 

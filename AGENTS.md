@@ -4,7 +4,7 @@ This public repo publishes LOGO.com's plugins for Claude, for Codex and ChatGPT,
 
 ## Status
 
-The plugin package and all three marketplaces exist. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. Nothing is listed in Claude's or OpenAI's directory or the Cursor Marketplace yet. Draft listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
+The plugin package and all three marketplaces exist. LOGO.com is listed in Claude's directory and in ChatGPT. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. Nothing is listed in the Cursor Marketplace yet. Draft listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
 
 ## Target layout
 
