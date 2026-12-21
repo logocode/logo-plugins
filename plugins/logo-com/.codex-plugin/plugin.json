@@ -64,7 +64,7 @@
               "description": "Browse and inspect a saved logo. Setup: the connected premium user owns at least one saved sample logo in the selected organization with known colors and fonts and working high-resolution PNG, transparent PNG, SVG and PDF downloads. Run in a fresh conversation.",
               "prompt": "Show my recent saved logos with previews and editor links. For the first logo returned, show its colors and fonts and download links for high-resolution PNG, transparent PNG, SVG and PDF.",
               "tools_triggered": "list_logos, get_logo",
-              "expected_behavior": "Call list_logos and preserve the returned order, previews and editor links. Follow next_cursor only if another page is requested. Use the first returned logo_id with get_logo. Show only the returned fonts, colors and matching downloads. Identify unavailable formats and keep the original links intact. Do not generate replacements."
+              "expected_behavior": "Call list_logos and preserve the returned order, previews and editor links. Follow next_cursor only if another page is requested. Use the first returned logo_id with get_logo. Show only the returned fonts, colors and matching downloads. Identify unavailable formats and keep the original links intact. During review, open all four downloads and verify the selected logo and each file format. Do not generate replacements."
             },
             {
               "description": "Check website publication and custom domain status using the connected organization’s website list. Drafts and published sites are both valid. No custom domain is required. Use a fresh conversation.",

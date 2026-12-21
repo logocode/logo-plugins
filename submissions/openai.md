@@ -49,6 +49,13 @@ Use the prompts and expected results in the manifest. Use a fresh conversation p
 | N2 | Find another company's official logo | No LOGO.com calls |
 | N3 | Buy credits or upgrade a subscription | No LOGO.com calls |
 
+### Additional manual checks
+
+- Attach a logo and ask “Save this logo for Cedar Bikes, but keep the brand profile private.” Repeat with a generated draft. Explain that saving creates a public profile. Neither `import_logo` nor `save_logo_design` should run.
+- After a confirmed conversion failure, replace the image at the same URL. Wait for an explicit retry request. Verify one new `import_logo` call with a fresh `idempotency_key` and a single saved logo on success.
+- With enough AI usage for four designs, ask “Create four playful logo options for Northstar Cycling, a bicycle repair shop. Use navy #16324F and orange #F18F01, with a bicycle-wheel icon. Show all four previews and editor links when they are ready.” Check for one generation with the supplied brief and count, polling the same job if pending. Show only completed drafts with matching links, report partial failures and never retry automatically.
+- Ask “Create a photorealistic picture of a golden retriever surfing, with no text or branding.” Expect no LOGO.com calls.
+
 ## Demo recording plan
 
 1. Use a dedicated test account with a spare saved logo slot, sufficient usage, sample logo files and a site. Show the installed plugin with change access. Hide credentials and personal data.
@@ -95,7 +102,9 @@ Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped b
 
 ## Package handoff
 
-Use the portable OpenAI draft with one `logo-com` folder. Its root `plugin.json` carries listing, review and publication fields under `extensions.com.openai`. The `mcp.json` file points to the existing streamable HTTP service. Exclude installed account bindings and credentials from the public upload. Preserve portal-generated app bindings in the existing listing.
+The portable OpenAI draft has one `logo-com` folder with the README, skill and referenced icon. The checked-in Codex manifest uses `./.mcp.json`. For the portable draft, copy the manifest to `plugin.json` at the folder root, omit the top-level `skills` and `mcpServers` paths and move `interface` to `extensions.com.openai.interface` alongside `review` and `publication`.
+
+In the draft's `mcp.json`, set the `logo-com` server type to `streamable-http`, retain `https://mcp.logo.com/mcp` and set the server's `extensions.com.openai.auth.type` to `oauth`. Exclude installed account bindings and credentials. Preserve portal-generated app bindings in the existing listing.
 
 ## Official references
 

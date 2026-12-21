@@ -45,7 +45,7 @@ Billing is always read-only. You can see amounts for existing subscriptions and 
 
 - `import_logo` Save existing artwork with brand details and create a public brand profile. A slow import returns an ID to check.
 - `generate_logos` Generate up to four editable designs or make variations of an earlier design. Drafts stay unsaved until you choose one.
-- `save_logo_design` Save a selected design to your account within 24 hours of generation. Repeating the same save returns the existing logo.
+- `save_logo_design` Save a selected design within 24 hours of generation and create a public brand profile. Repeating the same save returns the existing logo.
 - `build_site` Start a private website draft from a business name and brief. Optionally use the branding of a saved logo.
 - `edit_site` Revise an existing website draft.
 - `stop_site_run` Stop a queued or running build or edit. Completed changes stay in the draft.

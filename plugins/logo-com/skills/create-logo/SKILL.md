@@ -17,7 +17,8 @@ Use the business name and preferences the user already supplied. Respect their c
 3. Call `import_logo` once with `business_name` and the chosen source. Include only details provided for this brand. Optional fields are `slogan`, `industry`, `colors` (up to five hex values, main first), `background_color`, `fonts` (up to ten family names), `business_description`, `brand_values`, `email`, `phone`, `website`, `address` and `socials`. Never fill in personal details from the account. Use the tool schema for nested fields. Skip questions about optional details unless needed to resolve an error.
 4. For `pending`, wait `poll_after_seconds` and call `get_logo_import` with the returned `import_id`. Keep checking the same import. If the user asks for progress later, reuse that ID. Results expire 24 hours after completion. Never start another conversion to check progress.
 5. For `saved`, show the returned `preview_url` and `editor_url`. Keep `logo_id` for follow-up requests. Saving is automatic. Skip preview approval and `save_logo_design`. When colors were supplied, explain that all were saved and later edits can replace colors absent from the artwork. Brand fonts guide other materials. Lettering in traced artwork stays as shapes.
-6. For a failed conversion, explain that no logo or profile was saved and request a clearer image or SVG. For mixed SVG artwork, ask for a flattened PNG. If a link expired, ask for a fresh direct link or attachment. For an unsupported font, ask for a replacement or permission to omit it. If the save outcome is uncertain, check saved logos before retrying. Never substitute a generated design or retry paid work on your own.
+6. For a failed conversion, explain that no logo or profile was saved and request a clearer image or SVG. For mixed SVG artwork, ask for a flattened PNG. If a link expired, ask for a fresh direct link or attachment. For an unsupported font, ask for a replacement or permission to omit it.
+7. If the save outcome is uncertain, check the import status or saved logos first. Use a fresh `idempotency_key` only when the user requests another attempt after a confirmed failure, even if the image URL is unchanged. Never substitute a generated design or retry paid work on your own.
 
 If an import tool is missing from this connection, say so. Do not claim success or silently route the artwork to logo generation.
 
@@ -25,7 +26,7 @@ If an import tool is missing from this connection, say so. Do not claim success 
 
 1. For new designs use `generate_logos` with the brief and up to four options. For a variation, pass the prior generation ID and design number in `based_on`. Keep the icon unless asked to change it. Generation uses the existing AI allowance.
 2. Check pending designs with `get_logo_generation`. Show completed previews and editor links. Report failures and ask before another generation.
-3. Generated concepts remain drafts until selected for saving. Use `save_logo_design` with the generation ID and chosen design number within 24 hours. Clarify an ambiguous selection first.
+3. Generated concepts remain drafts until the user asks to save one. Clarify an ambiguous selection. Before saving, explain that saving creates a public brand profile. If the user requires privacy, leave the design unsaved. Otherwise use `save_logo_design` with the generation ID and chosen design number within 24 hours.
 4. For a logo already in the account, use `list_logos` with a business name prefix when helpful. Follow its cursor as needed. Use `get_logo` with the saved logo ID for colors, fonts or a requested file group. Offer only returned downloads.
 
 ## Use the saved logo
