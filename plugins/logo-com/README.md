@@ -13,7 +13,7 @@ Design logos, build websites, check domains and manage brand assets through your
 | Tool | What it does |
 | --- | --- |
 | `get_account` | Reads account inventory, plan and remaining AI usage for the selected organization. |
-| `list_logos` | Lists up to 50 recently saved logos with previews and editor links. |
+| `list_logos` | Lists saved logos, newest first, 50 at a time, with previews and editor links. Can page further or find logos by business name. |
 | `get_logo` | Reads a saved logo’s colors, fonts, previews and plan-eligible downloads. |
 | `generate_logos` | Creates up to four draft logo concepts using existing AI credits. |
 | `get_logo_generation` | Checks a logo generation job and returns any designs ready to review. |

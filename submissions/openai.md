@@ -29,7 +29,7 @@ The four public URLs were opened on 2026-10-29 and contain the corresponding LOG
 - `get_domain` reads an owned domain's settings, DNS records, forwarding, linked-site and email status when available. Discover the domain through `get_account`; unavailable registrar fields can be null.
 - `check_domain_health` checks an owned domain's live DNS health and reports problems and suggested fixes without changing configuration.
 - `get_site` lists websites without an argument, or reads publication and custom-domain status for a returned `site_id`. It does not edit or publish sites.
-- `list_logos` returns up to 50 recently created logos owned by the connected user in the organization selected during consent. It does not expose a next-page input.
+- `list_logos` returns the connected user's saved logos in the organization selected during consent, newest first, 50 at a time. Pass the returned `next_cursor` to get the next page, or a `business_name` to find logos whose name starts with it.
 - `get_logo` returns a saved logo's colors, fonts, previews, editor link, and available high-resolution PNG, transparent PNG, SVG, and PDF download links.
 - `generate_logos` creates one to four draft designs from a business name and optional slogan, industry, style, colors, and icon idea. It consumes existing AI credits and can return a pending job.
 - `get_logo_generation` checks the returned job and may wait up to 25 seconds. Continue polling a pending job instead of creating another one.
