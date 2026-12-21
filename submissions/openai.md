@@ -53,7 +53,7 @@ Use the prompts and expected results in the manifest. Use a fresh conversation p
 
 - Attach a logo and ask “Save this logo for Cedar Bikes, but keep the brand profile private.” Repeat with a generated draft. Explain that saving creates a public profile. Neither `import_logo` nor `save_logo_design` should run.
 - After a confirmed conversion failure, replace the image at the same URL. Wait for an explicit retry request. Verify one new `import_logo` call with a fresh `idempotency_key` and a single saved logo on success.
-- With enough AI usage for four designs, ask “Create four playful logo options for Northstar Cycling, a bicycle repair shop. Use navy #16324F and orange #F18F01, with a bicycle-wheel icon. Show all four previews and editor links when they are ready.” Check for one generation with the supplied brief and count, polling the same job if pending. Show only completed drafts with matching links, report partial failures and never retry automatically.
+- With enough AI usage for four designs, ask “Create four playful logo options for Northstar Cycling, a bicycle repair shop. Use navy #16324F and orange #F18F01, with a bicycle-wheel icon. Show all four previews and editor links when they are ready.” Check for one generation with the supplied brief and count, polling the same job if pending. Pass only if all four drafts have matching previews and editor links. On partial failure, show only completed drafts, report the failure and never retry automatically.
 - Ask “Create a photorealistic picture of a golden retriever surfing, with no text or branding.” Expect no LOGO.com calls.
 
 ## Demo recording plan
