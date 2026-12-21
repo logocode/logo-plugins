@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The connector section below matches the portal as of 2026-12-16.
+Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The proposed 0.1.10 copy below has not been submitted. The prior portal snapshot was recorded on 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
@@ -15,7 +15,7 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 | Field | Limit | Value |
 | --- | --- | --- |
 | Server name | 100 characters | LOGO.com |
-| One-liner | 200 characters | LOGO.com is where your brand lives. Manage your logos, websites, domains, and brand assets from Claude. |
+| One-liner | 200 characters | Bring a logo you made in ChatGPT or another AI app to LOGO.com. Use it for a website, business cards and other brand materials, or design a new logo from Claude. |
 | Categories | 1 to 5 | Creative, Sales and marketing |
 | Documentation URL | | https://github.com/logocode/logo-plugins/tree/main/plugins/logo-com |
 | Privacy policy URL | | https://logo.com/privacy-policy |
@@ -23,21 +23,31 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 | Icon | | https://cdn.logo.com/claude-directory/logo-com-app-mark-blue.svg |
 | URL slug | Permanent once published | `logo-com`, to match the plugin name |
 
-Description (up to 2,000 characters): the portal holds the current text, 821 characters. It covers saved logos and brand assets, new logo concepts, website drafts, previews and publishing, domain connection and health checks, and account, plan and credits, and ends with signing in and choosing an organization.
+#### Proposed description
+
+Already have a logo? Attach a PNG, JPEG, WebP or SVG under 10 MB, or provide a direct HTTPS link to the image. Tell Claude your business name. Add colors, fonts, a slogan or other brand details if you like.
+
+LOGO.com turns your artwork into editable vector shapes, saves the logo and gives you a preview and editor link. Importing creates a public brand profile. Only include contact details and social links you want to share publicly.
+
+You can also create new designs, browse saved logos, get brand colors and files, and build a private website draft from a saved logo. Preview the site and publish it when you choose. Check domain availability, website and email setup, your plan and remaining AI usage.
+
+Sign in to LOGO.com and choose an organization. Choose View and make changes to import. Your plan and role apply. Conversion can use AI allowance. Imports count toward your saved logo limit.
 
 ### Use cases
 
-- **Primary use cases:** browsing saved logos and their brand assets, building and previewing a website draft, and checking a domain's website and business email setup.
-- **Before connecting:** a LOGO.com account. Account summaries work on free plans. Logo generation uses existing AI credits, and publishing or connecting a domain needs an eligible paid plan.
+- **Primary use cases:** importing existing artwork for branding, browsing saved logos and their brand assets, building and previewing a website draft, and checking a domain's website and business email setup.
+- **Before connecting:** a LOGO.com account. Account summaries work on free plans. Imports require write access and a saved logo slot. Conversion can use AI allowance. Logo generation uses existing AI credits, and publishing or connecting a domain needs an eligible paid plan.
 - **Reads or writes:** both.
 
 | Tool | Reads or writes | Annotations |
 | --- | --- | --- |
-| `get_account`, `list_logos`, `get_logo`, `get_logo_generation`, `get_site`, `get_domain` | Read | `readOnlyHint: true` |
-| `check_domain_health` | Reads live public DNS | `readOnlyHint: true`, `openWorldHint: true` |
-| `get_site_run`, `view_site` | Read a draft and its runs | `readOnlyHint: true` |
-| `generate_logos` | Creates draft designs and uses AI credits | `readOnlyHint: false`, `destructiveHint: false` |
-| `build_site`, `edit_site`, `stop_site_run` | Change a private draft | `readOnlyHint: false`, `destructiveHint: false` |
+| `import_logo` | Fetches an image and saves a logo and public profile | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
+| `get_logo_import` | Checks the caller's import | `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false` |
+| `get_account`, `list_logos`, `get_logo`, `get_logo_generation`, `get_site`, `get_domain`, `get_site_run`, `view_site`, `get_site_traffic`, `list_form_submissions`, `get_subscriptions`, `list_invoices`, `get_invoice_receipt` | Read | `readOnlyHint: true` |
+| `check_domain_health`, `search_domains` | Public lookup | `readOnlyHint: true`, `openWorldHint: true` |
+| `generate_logos`, `save_logo_design`, `build_site` | Create a draft or save a selected logo | `readOnlyHint: false`, `destructiveHint: false` |
+| `apply_domain_fix` | Add approved missing DNS records | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
+| `edit_site`, `stop_site_run` | Change a draft or stop work | `destructiveHint: true` |
 | `publish_site` | Puts the draft live on request | `destructiveHint: true`, `openWorldHint: true` |
 | `connect_site_domain` | Sets a managed domain's records, replacing what the address pointed to | `destructiveHint: true`, `openWorldHint: true` |
 
@@ -45,18 +55,24 @@ Every tool has a `title`. Annotations come from the server, so fix flags there, 
 
 ### Example prompts
 
+Proposed first prompt for the next carousel, pending a real test with an attached logo or direct link.
+
+> Import this logo for Cedar Bikes and save #215946 as our brand color.
+
+The previous carousel follows. Its test results predate logo import.
+
 The directory policy asks for at least three working examples. [Policy 3E](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) The portal pairs these with the carousel screenshots:
 
 1. Can you show me my saved logos and pull up the colors, fonts, and download files?
 2. Can you draft a website for Cedar & Spoke, a neighborhood bike repair shop, and show me a preview before it goes live?
 3. Can you check the domain connected to my website and tell me whether my website and business email are set up correctly?
 
-All three were run on the reviewer account on 2026-12-15, along with every tool.
+The three original prompts were run on the reviewer account on 2026-12-15. Both import tools still need a live check.
 
 ### Company and authentication
 
 - **Company:** LOGO.com, https://logo.com. Enter the primary contact for review updates only in the portal.
-- **Authentication:** OAuth with dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata. It names no scope, because a connection covers every tool. The authorization server at `https://logo.com` supports S256 PKCE.
+- **Authentication:** OAuth with dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata. The user chooses View only or View and make changes at consent. The authorization server at `https://logo.com` supports S256 PKCE.
 - **Redirect URIs the authorization server must accept** ([authentication](https://claude.com/docs/connectors/building/authentication)):
   - `https://claude.ai/api/mcp/auth_callback` for claude.ai, the desktop and mobile apps, and Cowork.
   - `http://localhost/callback` and `http://127.0.0.1/callback` on any port, for Claude Code.
@@ -73,7 +89,7 @@ All three were run on the reviewer account on 2026-12-15, along with every tool.
 Enter all of this only in the portal, never in this repo:
 
 - credentials for a premium account populated with sample logos, with known colors, fonts and working downloads
-- enough AI credits for the reviewer to run `generate_logos` several times
+- a free saved logo slot and enough AI usage for conversion and generation
 - every step needed to connect
 
 You must also confirm in the form that you ran every tool. [Review criteria](https://claude.com/docs/connectors/building/review-criteria)
@@ -103,9 +119,9 @@ The form reads the listing from `plugins/logo-com/.claude-plugin/plugin.json` an
 
 Data handling answers:
 
-- **Reads or stores personal data:** reads the user's own LOGO.com logos through the connector. The plugin itself stores nothing.
+- **Reads or stores personal data:** LOGO.com stores the artwork and brand details supplied for import. The public profile can display supplied contact details and social links. The plugin has no separate store.
 - **Sends data anywhere besides its declared connector:** no.
-- **How long it keeps data:** the plugin keeps nothing. LOGO.com's retention is in its privacy policy.
+- **How long it keeps data:** the import result is available for 24 hours after completion. The saved logo and profile remain in the account. Confirm retention details with the service owner.
 - **Intended for people under 18:** no.
 
 The form asks for four acknowledgements and a contact email. Confirm both in the portal.

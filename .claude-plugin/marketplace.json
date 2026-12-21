@@ -1,6 +1,6 @@
 {
   "name": "logo-plugins",
-  "description": "Design logos, build and publish websites, and manage owned domains with LOGO.com.",
+  "description": "Import or design a logo, build a website and manage domains with LOGO.com.",
   "owner": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -9,7 +9,7 @@
     {
       "name": "logo-com",
       "source": "./plugins/logo-com",
-      "description": "Design logos, build and publish websites, and manage owned domains with LOGO.com.",
+      "description": "Import or design a logo, build a website and manage domains with LOGO.com.",
       "category": "design"
     }
   ]

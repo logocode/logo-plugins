@@ -1,8 +1,14 @@
 # LOGO.com plugins
 
-Connect Claude, Codex, ChatGPT or Cursor to [LOGO.com](https://logo.com) to design logos, build and preview website drafts, publish a site, and connect an owned domain. The plugin also reads saved brand assets, site status, domain settings and account details. It runs through the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
+Connect Claude, Codex, ChatGPT or Cursor to [LOGO.com](https://logo.com) to import a logo you made in ChatGPT or another AI app, design a new one, build a website and connect a domain. The plugin also reads saved brand assets, site status, domain settings and account details. It runs through the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
 **Status:** in progress. LOGO.com is listed in [Claude's directory](https://claude.ai/directory/logo-com) and in [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). You can also install the plugin from this repo's marketplaces in Claude Code and Codex, and from a local copy in Cursor. Claude setup has been tested; see the sign-in issue below. It isn't in the Cursor Marketplace yet, so Grok Bot can't install it yet. Setup for every app is also on [logo.com/mcp](https://logo.com/mcp).
+
+## Bring your logo
+
+Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards.
+
+Attach a PNG, JPEG, WebP or SVG under 10 MB or provide a direct HTTPS image link. Ask “Import this logo for Cedar Bikes.” A successful import saves the artwork and creates a public brand profile. Only include contact details and social links you want to share publicly.
 
 ## What you'll need
 

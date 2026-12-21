@@ -27,30 +27,30 @@ Cursor merges `plugins/logo-com/.cursor-plugin/plugin.json` over the marketplace
 | - | - |
 | `name` | `logo-com` |
 | `displayName` | LOGO.com. The reference doesn't list this field, but Cursor's plugin template sets it and Cursor 3.24.9 reads it. |
-| `description` | Create a logo, get brand basics (colors, fonts), or make a logo for a website. Browse your LOGO.com logos and generate new designs from a chat. Use for: create a logo, design a logo, make a logo, logo maker, brand mark, logo for my business, logo for my website. Requires a LOGO.com premium plan. |
-| `version` | 0.1.1, the same as the Claude and Codex manifests |
+| `description` | Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account. |
+| `version` | 0.1.10 |
 | `author` | LOGO.com |
 | `homepage` | https://logo.com |
 | `repository` | https://github.com/logocode/logo-plugins |
 | `license` | MIT |
-| `keywords` | logo, branding, brand, design, logo maker, visual identity, website logo |
-| `logo` | `assets/logo.svg`. A 180 x 180 SVG of the mark in logo.com's header, in white on a `#1890FF` circle, laid out to match `assets/logo.png`. |
+| `keywords` | logo, branding, brand, design, logo maker, visual identity, website logo, logo import, upload logo, brand kit |
+| `logo` | `assets/cursor-logo.png` |
 
 Cursor turns the relative `logo` path into a raw.githubusercontent.com URL at the listed commit.
 
 What the plugin installs:
 
-- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from `mcp.json`. Its tools are `list_logos`, `get_logo`, `generate_logos` and `get_logo_generation`.
+- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from `mcp.json`. The [tool list](../plugins/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
 - The `create-logo` skill, from `skills/create-logo/SKILL.md`.
 
 ### Example prompts
 
-1. Show me my most recent logos.
-2. What colors and fonts does my latest logo use?
-3. Create a logo for my coffee shop, Bean There.
-4. I need a logo for my new website. Design a few options.
+1. Import the logo at this direct HTTPS image link for Cedar Bikes. Save #215946 as our main color.
+2. What colors and fonts are saved for Cedar Bikes?
+3. Use my saved Cedar Bikes logo to draft a website for our repair shop. Keep it private.
+4. Create a logo for my coffee shop, Bean There.
 
-Each one needs a LOGO.com premium plan. Prompts 3 and 4 use AI credits.
+For the first example, supply a working direct link to a sample image. Before import, tell the user the logo saves automatically and the public brand profile may show contact details and social links. Check progress with the same import ID. The import needs write access and room for a saved logo. Conversion can use AI allowance. Generation and site building use that allowance. These examples have not been run in Cursor or Grok Bot.
 
 ## Sign-in
 
@@ -108,7 +108,7 @@ Checked on 2026-10-09 against the [submission checklist](https://cursor.com/docs
 | `name` is unique, lowercase and kebab-case | Pass. `logo-com` is the only plugin in this marketplace. Clashes with other public plugins weren't checked. |
 | `description` explains the plugin's purpose | Pass |
 | Every component has valid files and frontmatter | Pass. `create-logo` has `name` and `description`, and `mcp.json` parses. |
-| Logo committed and referenced by relative path | Pass. `assets/logo.svg` |
+| Logo committed and referenced by relative path | Draft uses `assets/cursor-logo.png` |
 | `README.md` documents usage and configuration | Pass. `plugins/logo-com/README.md` |
 | Agent Plugins conform to the Agent Plugins schemas | Not applicable. This is a Cursor Plugin, not an Agent Plugin with a root `plugin.json`. |
 | Every `${VAR}` in `mcp.json` is declared in the manifest | Not applicable. `mcp.json` has no variables. |
@@ -123,7 +123,7 @@ No official JSON schema exists for `.cursor-plugin/plugin.json` or `marketplace.
 - Land ENG-9556 and ENG-9750.
 - With Harrison's OK, run ENG-9751. Sign in from Cursor desktop, Cursor web and Grok Bot with a premium account, run `list_logos`, and record the results here.
 - Check in Cursor's **Customize** that the plugin shows as LOGO.com with its logo and the `create-logo` skill.
-- Get design to approve `assets/logo.svg`, or to export the circular icon as an official SVG to replace it.
+- Confirm the existing `assets/cursor-logo.png` renders in the listing.
 - Get Harrison's OK, then submit under ENG-9753.
 
 ## Review outcome

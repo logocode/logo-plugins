@@ -4,13 +4,13 @@
     "name": "LOGO.com"
   },
   "metadata": {
-    "description": "Design logos, build and publish websites, and manage owned domains with LOGO.com."
+    "description": "Import or design a logo, build a website and manage domains with LOGO.com."
   },
   "plugins": [
     {
       "name": "logo-com",
       "source": "./plugins/logo-com",
-      "description": "Design logos, build and publish websites, and manage owned domains with LOGO.com."
+      "description": "Import or design a logo, build a website and manage domains with LOGO.com."
     }
   ]
 }
