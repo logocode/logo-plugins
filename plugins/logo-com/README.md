@@ -1,59 +1,70 @@
 # LOGO.com
 
-Design logos, build websites, check domains and manage brand assets through your [LOGO.com](https://logo.com) account. The plugin uses the LOGO.com Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
+Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards. The plugin connects to the [LOGO.com](https://logo.com) Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
-## Requirements
+## Import a logo
 
-- A LOGO.com account. Account summaries work on free plans.
-- Tool access depends on the selected organization's plan and your permissions. Logo generation uses existing AI credits. Publishing a website or connecting a domain requires an eligible paid plan.
-- Your LOGO.com sign-in. Your client opens a LOGO.com sign-in page the first time it connects.
+Attach a PNG, JPEG, WebP or SVG under 10 MB and give your business name. If your app can't pass the image, attach the exported file or share a direct HTTPS link to it. The link must open the image itself without redirects.
+
+**Importing automatically saves your logo and creates a public brand profile.** Only include contact details and social links you want to share publicly. You can also add a slogan, industry, up to five hex colors, a background color, up to ten font families, a business description and brand values.
+
+> Import the attached logo for Cedar Bikes. Our slogan is Ride on and our colors are #215946 and #F3B562.
+
+LOGO.com keeps supported SVG paths and converts other supported artwork into vector shapes. You get a preview and editor link after saving. Brand fonts are available for other materials. Lettering in the artwork stays as shapes. All supplied colors are saved initially. A later design edit can replace colors absent from the artwork.
+
+An import counts toward your saved logo limit and conversion can use AI allowance. A website starts only when you request one.
+
+## Access
+
+Sign in and choose an organization. **View only** refuses every change, including generating a design. **View and make changes** is selected by default. Your role and plan still apply. Generating logos and building or editing sites use the organization's existing AI allowance.
+
+Billing is always read-only. You can see amounts for existing subscriptions and invoices. Tools don’t display purchase prices or checkout links. They can’t buy, renew or cancel anything.
 
 ## Tools
 
-| Tool | What it does |
-| --- | --- |
-| `get_account` | Reads account inventory, plan and remaining AI usage for the selected organization. |
-| `list_logos` | Lists saved logos, newest first, 50 at a time, with previews and editor links. Can page further or find logos by business name. |
-| `get_logo` | Reads a saved logo’s colors, fonts, previews and plan-eligible downloads. |
-| `generate_logos` | Creates up to four draft logo concepts using existing AI credits. |
-| `get_logo_generation` | Checks a logo generation job and returns any designs ready to review. |
-| `get_site` | Lists websites or reads one site’s publication and domain status. |
-| `build_site` | Starts a private website draft from a business name and brief. |
-| `edit_site` | Revises an existing draft or answers a question from the site builder. |
-| `get_site_run` | Checks a website build, edit or publish run. |
-| `stop_site_run` | Stops queued or running website work. Changes already made stay in the draft. |
-| `view_site` | Reads a draft’s pages and captures desktop or phone screenshots. |
-| `publish_site` | Publishes the current draft to its public address on explicit request. |
-| `connect_site_domain` | Connects an owned domain or checks its connection. For a LOGO.com-managed domain, it sets the records the website needs, replacing what that address pointed to, and a `www` address also forwards the root domain to it. For external domains, the tool returns the records to add at your provider. |
-| `get_domain` | Reads registration, settings and domain name system (DNS) records for an owned LOGO.com domain. |
-| `check_domain_health` | Checks live DNS for an owned domain and explains any website or business email issues. |
+### Read only
 
-Save new logo designs in the LOGO.com editor. Website edits stay private in the draft until publication. Full brand-kit exports are available on [logo.com](https://logo.com).
+- `get_account` Check your plan, remaining AI usage, domains, mailbox setup, websites and saved logo count. Email messages stay private.
+- `list_logos` Find saved logos by the start of a business name or browse 50 per page. Includes previews and editor links.
+- `get_logo` Get colors, fonts, previews and downloads allowed by your plan. Options include PNG, SVG, PDF, animation where available, monochrome and transparent variants, favicons, social images and ZIP files.
+- `get_logo_import` Check the same import for up to 25 seconds. Results are available for 24 hours after completion.
+- `get_logo_generation` Check an existing generation and see the designs that are ready.
+- `get_site` Search by site name or subdomain, browse 10 per page or inspect one site and its publication and domain status.
+- `get_site_run` Check progress on a build, edit or publication.
+- `view_site` Preview a website draft on desktop or mobile.
+- `list_form_submissions` Count submissions by form or site. Paid plans and active trials can also read the 10 most recent answers.
+- `get_site_traffic` See visitors, page views, clicks and sources for a published site over the last 30 days by default, up to 91 days. Requires a paid plan or active trial.
+- `search_domains` Check availability across up to 11 domain endings. Each result links to its LOGO.com search page. Nothing is reserved or purchased.
+- `get_domain` Read registration, forwarding, nameservers and Domain Name System (DNS) settings for a domain you own.
+- `check_domain_health` Check live DNS for website and email problems. Preview eligible fixes without changing anything.
+- `get_subscriptions` Review current subscriptions, their renewal or end dates and known renewal amounts.
+- `list_invoices` See up to 10 recent paid or open invoices and the amounts already billed or still due.
+- `get_invoice_receipt` Request a Stripe receipt for a paid invoice. Anyone with the link can open it until it expires. Keep it private.
+
+### Make changes
+
+- `import_logo` Save existing artwork with brand details and create a public brand profile. A slow import returns an ID to check.
+- `generate_logos` Generate up to four editable designs or make variations of an earlier design. Drafts stay unsaved until you choose one.
+- `save_logo_design` Save a selected design within 24 hours of generation and create a public brand profile. Repeating the same save returns the existing logo.
+- `build_site` Start a private website draft from a business name and brief. Optionally use the branding of a saved logo.
+- `edit_site` Revise an existing website draft.
+- `stop_site_run` Stop a queued or running build or edit. Completed changes stay in the draft.
+- `publish_site` Publish the current draft at its public address on request. Requires a paid plan or active trial.
+- `connect_site_domain` Connect a domain you own. This can replace records for a LOGO.com-managed domain. For external DNS, you get instructions for your provider. Requires a paid plan.
+- `apply_domain_fix` After you approve the preview from the domain health check, add missing records to DNS hosted by LOGO.com. This repair never changes or removes existing records.
 
 ## Try it
 
-- “Create four logo concepts for Cedar & Spoke, a neighborhood bicycle repair shop.”
-- “Build a website draft for Cedar & Spoke and show me a desktop preview.”
-- “Check whether the website and business email are set up on my domain.”
-
-## Cursor and Grok Bot
-
-The plugin isn't in the Cursor Marketplace yet. Once it's listed, install LOGO.com from **Customize** in Cursor, or from **Plugins** in Grok Bot. Until then, copy this folder to `~/.cursor/plugins/local/logo-com` and Cursor loads it; see the [repo README](https://github.com/logocode/logo-plugins#cursor-and-grok-bot). Sign in to the `logo-com` MCP server the first time you use it.
+- “Bring this logo I made in ChatGPT into LOGO.com for Cedar Bikes.”
+- “Use my saved Cedar Bikes logo to start a private website draft for our repair shop.”
+- “Make three logo concepts for Cedar & Spoke, a neighborhood bicycle repair shop.”
+- “Check whether cedarandspoke.com is available and show me the results.”
+- “What were my top traffic sources over the last month?”
 
 ## Troubleshooting
 
-- **A tool refuses your request.** Check the organization selected at sign-in, your permissions and its plan. Logo generation also needs available AI credits.
-- **Sign-in fails, or the tools stop working.** Sign in again:
-  - Claude Code: run `/mcp`, choose `plugin:logo-com:logo-com` and authenticate.
-  - Claude on the web or desktop: open the plugin's **Connectors** tab and connect LOGO.com again.
-  - Codex: run `codex mcp logout logo-com`, then `codex mcp login logo-com`.
-  - Cursor or Grok Bot: open the plugin in **Customize** in Cursor, or **Plugins** in Grok Bot, and sign in again.
-- **Designs are still being created.** Ask Claude or Codex to check on them in a moment. It should keep checking the same job rather than start a new generation.
-- **A new design is missing from your account.** New designs are drafts until you open one in the LOGO.com editor and save it.
+If the import is pending, ask for its status. If conversion fails, no logo or profile is saved. Try a clearer image or SVG. If the SVG mixes embedded images and shapes, use a flattened PNG. If the save result is uncertain, check your saved logos before trying again.
 
-## Help and links
+If a change is refused, check which organization you connected, your role, your plan and your access choice. If you want to make changes with a view-only connection, reconnect and choose **View and make changes**. If a design is missing, check whether it finished and was saved. Request the same generation's status before starting a new one.
 
-- Help: [help.logo.com](https://help.logo.com)
-- Website: [logo.com](https://logo.com)
-- Privacy policy: [logo.com/privacy-policy](https://logo.com/privacy-policy)
-- Terms: [logo.com/terms-and-conditions](https://logo.com/terms-and-conditions)
+See the [tool reference](https://logo.com/docs/mcp/tools), [plan limits](https://logo.com/docs/mcp/limits) and [help center](https://help.logo.com). Read the [privacy policy](https://logo.com/privacy-policy) and [terms](https://logo.com/terms-and-conditions).

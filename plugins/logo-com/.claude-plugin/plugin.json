@@ -1,8 +1,8 @@
 {
   "name": "logo-com",
   "displayName": "LOGO.com",
-  "version": "0.1.8",
-  "description": "Create and browse logos, get brand assets, and read your LOGO.com account. Build, edit and preview website drafts, publish on request, and connect an owned domain. Check domain settings and live DNS health. Logo generation uses existing AI credits. Website publishing and domain connections require an eligible paid plan.",
+  "version": "0.1.10",
+  "description": "Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -17,7 +17,10 @@
     "design",
     "logo maker",
     "visual identity",
-    "website logo"
+    "website logo",
+    "logo import",
+    "upload logo",
+    "brand kit"
   ],
   "icon": "./assets/logo.png",
   "supportUrl": "https://help.logo.com",

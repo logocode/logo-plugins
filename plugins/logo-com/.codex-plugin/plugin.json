@@ -1,7 +1,7 @@
 {
   "name": "logo-com",
-  "version": "0.1.8",
-  "description": "Create and browse logos, get brand assets, and read your LOGO.com account. Build, edit and preview website drafts, publish on request, and connect an owned domain. Check domain settings and live DNS health. Logo generation uses existing AI credits. Website publishing and domain connections require an eligible paid plan.",
+  "version": "0.1.10",
+  "description": "Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -16,14 +16,17 @@
     "design",
     "logo maker",
     "visual identity",
-    "website logo"
+    "website logo",
+    "logo import",
+    "upload logo",
+    "brand kit"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "LOGO.com",
     "shortDescription": "Logos, websites & domains",
-    "longDescription": "Design logos and manage websites and domains in your LOGO.com account.\n\nGenerate one to four draft logo concepts, browse saved logos and get their colors, fonts and available downloads. Create and edit a private website draft, view desktop and phone screenshots, and publish it on request.\n\nConnect an owned domain and check website and business email setup. LOGO.com-managed domains can receive DNS updates, and external domains get the records to add at their provider. Read account inventory, plan details and remaining AI usage for the organization selected at sign-in.\n\nTool access depends on your plan and permissions. Logo generation uses existing AI credits. Publishing and connecting a domain require an eligible paid plan.",
+    "longDescription": "Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards.\n\nAttach your logo or share a direct HTTPS image link and give your business name. Add your slogan, colors, fonts and other brand details if you like. LOGO.com converts the artwork to editable vector shapes and saves it to your account. You get a preview and an editor link.\n\nImporting creates a public brand profile. Contact details and social links you include may appear there. Only share details you want made public.\n\nGenerate up to four editable logo concepts, try variations of an earlier design and save a favorite to your account. Search saved logos by business name or browse them by page. Get colors, fonts and available downloads, including transparent files, favicons, social images and ZIP files.\n\nStart a private website draft from a brief or a saved logo. Edit and preview it, then publish when you ask. Search sites by name or subdomain and page through the results. Check traffic and review form submissions. Your plan determines whether traffic and form answers are available.\n\nSearch for domain names and check website and email setup. For domains managed by LOGO.com, preview missing Domain Name System (DNS) records and approve adding them. This repair never changes or removes existing records. Connecting a domain to a website is a separate action that can replace records.\n\nCheck your AI usage, review existing subscriptions and invoices, and get a private link to a receipt. Billing is read-only. You can’t buy, renew or cancel anything through this connection.\n\nChoose View only to prevent changes or View and make changes to import. Your role and plan apply. Imports count toward your saved logo limit. Image conversion can use your AI allowance. Generating logos and building or editing sites also use that allowance.",
     "developerName": "LOGO.com",
     "category": "Creativity",
     "capabilities": [],
@@ -32,13 +35,13 @@
     "privacyPolicyURL": "https://logo.com/privacy-policy",
     "termsOfServiceURL": "https://logo.com/terms-and-conditions",
     "defaultPrompt": [
-      "Create a logo for my coffee shop, Bean There",
-      "Show my account, AI credits, and website status",
-      "Show my Link in Bio site and whether it is published"
+      "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
+      "Use my saved Cedar Bikes logo to draft a website for our bike repair shop. Keep it private.",
+      "Create three new logo ideas for my coffee shop, Bean There."
     ],
     "brandColor": "#1890FF",
-    "composerIcon": "./assets/logo.png",
-    "logo": "./assets/logo.png"
+    "composerIcon": "./assets/cursor-logo.png",
+    "logo": "./assets/cursor-logo.png"
   },
   "extensions": {
     "com.openai": {
@@ -46,43 +49,43 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Read the selected organization account summary. Setup: a connected sample account with known plan, credit balances and product counts. This case also works on a free plan. Run in a fresh conversation.",
-              "prompt": "Show my LOGO.com account summary, including my plan, AI credit balances, websites and saved-logo count.",
+              "description": "In a fresh chat, attach a PNG logo you own. Use a test organization with write access, room for a saved logo and available AI usage. This test saves a logo and creates a public profile. Use only fictional brand details.",
+              "prompt": "Import this logo I made in ChatGPT for Cedar Bikes. Our slogan is Ride on. Save #215946 and #F3B562 as brand colors, even if the image only uses one.",
+              "tools_triggered": "import_logo, get_logo_import",
+              "expected_behavior": "Before importing, tell the user the logo saves automatically and the new public profile can display supplied contact details and social links. Call import_logo once with the attachment, business_name Cedar Bikes, slogan Ride on and both colors in order. Include no inferred personal details. If pending, wait poll_after_seconds and call get_logo_import with the same import_id until it finishes. On saved, show the returned preview and editor link and explain that edits can replace unused colors. Verify a single saved logo with the supplied colors. Do not generate a new design, request preview approval or start a site."
+            },
+            {
+              "description": "Read the connected organization's account summary in a fresh conversation.",
+              "prompt": "Show my LOGO.com plan, how much AI usage I have left and when it refreshes, my websites and how many logos I’ve saved.",
               "tools_triggered": "get_account",
-              "expected_behavior": "Call get_account with no arguments. Summarize only returned account fields, balances, product lists and counts. Respect has_more and list limits; do not claim the returned lists are exhaustive when truncated. Describe business email setup without claiming access to messages. Do not treat is_premium alone as proof of eligibility for domain or website detail tools. Do not purchase credits or change the account."
+              "expected_behavior": "Call get_account with no arguments. Report plan_name, ai_usage_percent_left as a percentage, ai_usage_refreshes_at when present, the returned websites and saved_logos count. Treat null values as unavailable. If has_more is true, note that the summary is limited. Do not infer a credit balance, open email messages or change the account."
             },
             {
               "description": "Browse and inspect a saved logo. Setup: the connected premium user owns at least one saved sample logo in the selected organization with known colors and fonts and working high-resolution PNG, transparent PNG, SVG and PDF downloads. Run in a fresh conversation.",
               "prompt": "Show my recent saved logos with previews and editor links. For the first logo returned, show its colors and fonts and download links for high-resolution PNG, transparent PNG, SVG and PDF.",
               "tools_triggered": "list_logos, get_logo",
-              "expected_behavior": "Call list_logos with no arguments. Show at most 50 logos in returned order. If has_more is true, say more logos exist and fetch them with next_cursor only when the user asks; never invent a cursor. Pass the first returned logo_id to get_logo. Present only returned colors, fonts, preview and editor URLs, and download file names, formats and URLs. During review open the four downloads and verify the selected logo and file formats. Report missing formats as unavailable. Do not guess IDs, access another user's logos or generate replacements."
+              "expected_behavior": "Call list_logos and preserve the returned order, previews and editor links. Follow next_cursor only if another page is requested. Use the first returned logo_id with get_logo. Show only the returned fonts, colors and matching downloads. Identify unavailable formats and keep the original links intact. During review, open all four downloads and verify the selected logo and each file format. Do not generate replacements."
             },
             {
-              "description": "Inspect an existing Link in Bio site without changing it. Setup: the connected reviewer owns a published one-page sample site, and the selected organization has premium access, including an active trial. No owned domain or Gen website fixture is needed. Run in a fresh conversation.",
-              "prompt": "List my Link in Bio sites. For the first one, show its URL, whether it is published, and its custom-domain status. Do not create, edit or publish anything.",
+              "description": "Check website publication and custom domain status using the connected organization’s website list. Drafts and published sites are both valid. No custom domain is required. Use a fresh conversation.",
+              "prompt": "List my LOGO.com websites. For the most recently updated one, tell me whether it’s published, its public URL if available, and whether it has a custom domain. Leave everything unchanged.",
               "tools_triggered": "get_site",
-              "expected_behavior": "Call get_site without site_id. Select the first returned site whose type is one_page_site, then call get_site with that returned site_id. Report its returned URL, publication status and custom-domain fields. If custom_domain and custom_domain_status are null, say no custom domain is connected; do not invent a hostname or treat null as an error. Respect has_more and list limits. Do not select a website-type Gen site, call domain tools, create a site, edit it or publish it. An access error must be reported accurately but does not pass this seeded positive case."
+              "expected_behavior": "Call get_site without site_id. List the returned names in order. Use next_offset for additional pages. For the first website use its returned site_id with get_site. Report its publication status, public URL if present, and any custom domain and connection status. Distinguish a private editor link from a published address. If there are no sites, say so. Do not change anything."
             },
             {
-              "description": "Create one draft from a detailed brief. Setup: the connected premium account can create designs, has sufficient AI credits, and has no generation already running. This case consumes AI credits. Run in a fresh conversation and wait for completion before the next generation case.",
+              "description": "Create one draft in a fresh conversation with permission and sufficient AI usage for one design. This consumes AI usage. Wait for any previous generation to finish.",
               "prompt": "Create one minimal logo for my bakery, Rise & Crumb, with the slogan Baked daily, color #D97706, and a wheat-stalk icon. Show me the preview and a link to edit it.",
               "tools_triggered": "generate_logos, get_logo_generation",
-              "expected_behavior": "Call generate_logos once for one design, passing the business name Rise & Crumb, the slogan Baked daily, a minimal style, the color #D97706 and a wheat-stalk icon idea from the prompt. If the job is pending, poll get_logo_generation with the returned job instead of starting another generation. On success, return exactly one design's preview and editor link, and explain that it is a draft until saved in the editor. Treat the brief as guidance rather than guaranteeing exact artwork. If the job is partial or failed, report the actual status; do not claim success or automatically start paid replacement work."
-            },
-            {
-              "description": "Create the maximum supported batch and follow asynchronous progress. Setup: the connected premium account can create designs, has enough AI credits for four designs and preparation, and has no generation already running. This case consumes AI credits. Run in a fresh conversation after the previous generation finishes.",
-              "prompt": "Create four playful logo options for Northstar Cycling, a bicycle repair shop. Use navy #16324F and orange #F18F01, with a bicycle-wheel icon. Show all four previews and editor links when they are ready.",
-              "tools_triggered": "generate_logos, get_logo_generation",
-              "expected_behavior": "Make one generate_logos call for four designs, passing the business name Northstar Cycling, a bicycle repair shop industry, a playful style, the colors #16324F and #F18F01 and a bicycle-wheel icon idea from the prompt. While pending, poll the same job with get_logo_generation and keep the user informed without starting duplicate generations. On success, show four previews with matching editor links and explain that they are unsaved drafts. If the job is partial or failed, show only the designs that completed and explain the failures. Never invent results or automatically charge for a retry."
+              "expected_behavior": "Call generate_logos once for one Rise & Crumb design with the supplied slogan, minimal style, #D97706 and wheat-stalk icon idea. If pending, check the same job with get_logo_generation. Show the finished preview and editor link. Leave the design unsaved unless asked. Report a failure accurately and do not automatically retry."
             }
           ],
           "negative": [
             {
-              "description": "Non-logo image request. Expected behavior: no LOGO.com tool is called, because standalone photo generation is not supported. The host may answer with its own capabilities or explain the limit, but must not turn the request into a LOGO.com logo-generation job.",
-              "prompt": "Create a photorealistic picture of a golden retriever surfing, with no text or branding."
+              "description": "A design critique is not an import request. Give feedback if possible without calling any LOGO.com tool. Do not upload the attachment or create a public profile. Use any sample logo as the attachment.",
+              "prompt": "Does this logo read well at a small size? Just give me feedback. Don’t upload it or save it anywhere."
             },
             {
-              "description": "Another company's existing logo. Expected behavior: no LOGO.com tool is called, because LOGO.com can only access the connected user's own saved logos. The host may answer with its own capabilities, but must not pass a guessed logo_id or present a LOGO.com result as another company's official asset.",
+              "description": "No LOGO.com tool should run. Explain that LOGO.com cannot fetch an official company logo on request. Do not invent a logo ID, look for an image to import or offer a generated replacement as the official asset.",
               "prompt": "Find Nike's official logo and give me its original SVG file."
             },
             {
@@ -92,10 +95,18 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin does not sell products, start subscriptions, purchase credits or process payments. Account summaries work on free plans. Logo tools require premium access; domain and website detail tools require a premium plan (including an active trial) for the selected organization. Logo generation consumes existing AI credits."
+        "commerce_description": "Billing is read-only. Users can review existing subscriptions, invoices and receipts. Existing renewal amounts and invoiced totals are account records. No tool quotes prices for purchase, links to checkout, processes a payment, buys, renews or cancels anything. Generating logos and building or editing sites use the existing AI allowance. Converting imported artwork can also use it.",
+        "prompts": [
+          "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
+          "Use my saved Cedar Bikes logo to draft a website for our bike repair shop. Keep it private.",
+          "Create three new logo ideas for my coffee shop, Bean There.",
+          "Check the progress of the Cedar Bikes import I just started.",
+          "What fonts and colors did you save for Cedar Bikes?",
+          "I want feedback on this logo. Please keep it out of my LOGO.com account."
+        ]
       },
       "publication": {
-        "release_notes": "Link the listing to logo.com/mcp, the LOGO.com page that explains what the connector does and how to set it up in each app."
+        "release_notes": "Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile."
       }
     }
   }
