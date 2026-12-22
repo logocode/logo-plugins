@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.logo/logo-maker",
+  "title": "LOGO.com",
+  "description": "Logo maker and website builder. Design or import a logo, build a website and find a domain name.",
+  "version": "1.0.0",
+  "websiteUrl": "https://logo.com/mcp",
+  "repository": {
+    "url": "https://github.com/logocode/logo-plugins",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/logocode/logo-plugins/main/plugins/logo-com/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/logocode/logo-plugins/main/plugins/logo-com/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.logo.com/mcp"
+    }
+  ]
+}

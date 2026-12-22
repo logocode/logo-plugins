@@ -20,6 +20,7 @@ The plugin package and all three marketplaces exist. LOGO.com is listed in Claud
 | `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace for this repo |
 | `.cursor-plugin/marketplace.json` | Cursor marketplace for this repo |
+| `server.json` | The MCP Registry listing. [How to publish it](submissions/mcp-registry.md) |
 | `submissions/` | Listing copy, example prompts and test cases for each store |
 | `.agents/skills/` | Skills for working on this repo. `.claude/skills` links here, and `CLAUDE.md` links to this file. |
 
