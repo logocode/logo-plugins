@@ -1,10 +1,10 @@
 # Repository instructions
 
-This public repo publishes LOGO.com's plugins for Claude, for Codex and ChatGPT, and for Cursor and Grok Bot, plus the self-hosted marketplaces that list them. Every plugin wraps the remote MCP server at `https://mcp.logo.com/mcp`. The server, its tools and its OAuth sign-in live in LOGO.com's private application repo, not here.
+This public repo publishes LOGO.com's plugins for Claude, for Codex and ChatGPT, for Cursor and Grok Bot, and for Google Antigravity, plus the self-hosted marketplaces that list them. Every plugin wraps the remote MCP server at `https://mcp.logo.com/mcp`. The server, its tools and its OAuth sign-in live in LOGO.com's private application repo, not here.
 
 ## Status
 
-The plugin package and all three marketplaces exist. LOGO.com is listed in Claude's directory and in ChatGPT. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. Nothing is listed in the Cursor Marketplace yet. Draft listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
+The plugin package and all three marketplaces exist. LOGO.com is listed in Claude's directory and in ChatGPT. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. The Cursor Marketplace application is waiting for review. Listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
 
 ## Target layout
 
@@ -13,8 +13,10 @@ The plugin package and all three marketplaces exist. LOGO.com is listed in Claud
 | `plugins/logo-com/.claude-plugin/plugin.json` | Claude manifest |
 | `plugins/logo-com/.codex-plugin/plugin.json` | Codex and ChatGPT manifest |
 | `plugins/logo-com/.cursor-plugin/plugin.json` | Cursor manifest, which Grok Bot also uses. |
+| `plugins/logo-com/.antigravity-plugin/plugin.json` | Google Antigravity manifest |
+| `plugins/logo-com/mcp_config.json` | The same MCP server for Antigravity, which ignores `.mcp.json` |
 | `plugins/logo-com/.mcp.json` | The MCP server the Claude and Codex manifests point at |
-| `plugins/logo-com/assets/` | Icons, and screenshots if a store asks for them |
+| `plugins/logo-com/assets/` | The one icon every manifest uses. Claude's directory refuses a plugin with any other image. |
 | `plugins/logo-com/skills/` | Skills shipped to end users, if any |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace for this repo |
@@ -49,4 +51,5 @@ Store rules change often. Check the official page before relying on a limit or f
 - Claude Code: [plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces), [manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference)
 - Codex: [MCP and OAuth](https://developers.openai.com/codex/mcp)
 - Cursor: [plugins](https://cursor.com/docs/plugins), [plugins reference and submission checklist](https://cursor.com/docs/reference/plugins), [MCP](https://cursor.com/docs/mcp), [plugin template](https://github.com/cursor/plugin-template), [Grok Bot plugins](https://cursor.com/help/grok-bot/connect-plugins)
+- Antigravity: [build plugins](https://antigravity.google/docs/build-plugins), [Marketplace form](https://forms.gle/2EX5RFYPoJe1UgxR9)
 - OpenAI: [build plugins](https://developers.openai.com/plugins/build/plugins), [submission](https://developers.openai.com/plugins/deploy/submission), [review](https://developers.openai.com/plugins/deploy/app-review), [guidelines](https://developers.openai.com/plugins/plugin-guidelines)

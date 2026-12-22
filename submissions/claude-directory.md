@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The proposed copy below has not been submitted. The prior portal snapshot was recorded on 2026-12-16.
+Status: the MCP connector is listed at https://claude.ai/directory/logo-com. The copy below went live on 2026-12-22. The plugin bundle was submitted the same day, and the automatic check refused it for having images besides its icon. The prior portal snapshot was recorded on 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
@@ -23,7 +23,7 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 | Icon | | https://cdn.logo.com/claude-directory/logo-com-app-mark-blue.svg |
 | URL slug | Permanent once published | `logo-com`, to match the plugin name |
 
-#### Proposed description
+#### Description
 
 LOGO.com is a logo maker and website builder for small businesses. Tell Claude your business name and the style you like, and get up to four editable logo designs to choose from.
 
@@ -141,7 +141,7 @@ Checked on 2026-10-07 against the [pre-submission checklist](https://claude.com/
 | `description`, `author` and `version` set | Pass |
 | Remote server has `type: http` and an absolute `https://` URL | Pass |
 | Only regular files: no symlinks, submodules or LFS pointers in the plugin folder | Pass |
-| File types: JSON, Markdown, one PNG and one SVG. No `.ico` | Pass. The SVG, added on 2026-10-09 for Cursor, passes strict validation. |
+| File types: JSON, Markdown and one PNG, the icon | Pass |
 | No secrets or credentials | Pass |
 
 A plugin with only a connector is complete, but the docs say most product plugins also ship skills. [What to build](https://claude.com/docs/connectors/building/what-to-build)
@@ -153,4 +153,4 @@ A plugin with only a connector is complete, but the docs say most product plugin
 
 ## Review outcome
 
-Connector: listed. Plugin bundle: status not recorded. Record reviewer feedback here.
+Connector: listed. Plugin bundle: version `ccb5b48` refused on 2026-12-22 with "Images or fonts that can't be checked". Record reviewer feedback here.

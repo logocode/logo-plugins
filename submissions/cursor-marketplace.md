@@ -1,6 +1,6 @@
 # LOGO.com Cursor Marketplace materials
 
-Status: **NOT SUBMITTED.** Draft materials prepared on 2026-10-09. Submitting is gated on ENG-9753 and Harrison's OK. Don't submit at cursor.com/marketplace/publish before both.
+Status: **SUBMITTED** on 2026-12-22. Waiting for Cursor's review.
 
 Cursor lists plugins from public Git repositories, and its team reviews each plugin and each update by hand. You submit the repository link at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). [Plugins](https://cursor.com/docs/plugins), [Reference](https://cursor.com/docs/reference/plugins)
 

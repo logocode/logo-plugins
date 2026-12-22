@@ -11,14 +11,9 @@
   },
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/logocode/logo-plugins/main/plugins/logo-com/assets/logo.png",
+      "src": "https://raw.githubusercontent.com/logocode/logo-plugins/main/plugins/logo-com/assets/cursor-logo.png",
       "mimeType": "image/png",
-      "sizes": ["180x180"]
-    },
-    {
-      "src": "https://raw.githubusercontent.com/logocode/logo-plugins/main/plugins/logo-com/assets/logo.svg",
-      "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": ["1024x1024"]
     }
   ],
   "remotes": [

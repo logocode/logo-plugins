@@ -1,6 +1,6 @@
 # LOGO.com OpenAI review materials
 
-Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). No upload or submission has been made. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Submitted for review on 2026-12-22. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 

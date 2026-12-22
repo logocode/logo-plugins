@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "logo-com",
+  "displayName": "LOGO.com",
+  "version": "0.1.12",
+  "description": "Design a logo or import one you made, then build and publish a website that uses your brand. Check whether a domain name is available.",
+  "logo": "assets/cursor-logo.png",
+  "suggestedPrompts": [
+    "Create three new logo ideas for my coffee shop, Bean There.",
+    "Draft a website for Cedar Bikes, our neighborhood bike repair shop. Keep it private until I ask you to publish.",
+    "Show me my saved logos with their colors and fonts."
+  ],
+  "author": {
+    "name": "LOGO.com",
+    "url": "https://logo.com"
+  },
+  "homepage": "https://logo.com/mcp",
+  "repository": "https://github.com/logocode/logo-plugins",
+  "license": "MIT",
+  "keywords": [
+    "logo",
+    "logo maker",
+    "logo design",
+    "branding",
+    "brand kit",
+    "design",
+    "website builder",
+    "website",
+    "landing page",
+    "domain name"
+  ]
+}

@@ -34,10 +34,8 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
    - `interface` needs `displayName` and `shortDescription` (30 characters each for the directory), `longDescription`, `developerName`, `category`, `capabilities` (`[]` if none), `websiteURL`, `supportURL`, `privacyPolicyURL`, `termsOfServiceURL` (all https), `logo`, `composerIcon` and up to 3 `defaultPrompt` entries of up to 128 characters, with no @mentions. `brandColor` needs 2:1 contrast against white.
    - Leave out `apps` and hooks. A ZIP that has them can't be submitted.
    - OpenAI now prefers a root `plugin.json` with OpenAI settings under `extensions.com.openai`, and keeps `.codex-plugin/plugin.json` as a supported fallback. We use the fallback so each host has its own file. Moving is a layout change, so agree it first. [Build](https://developers.openai.com/plugins/build/plugins)
-4. **Assets.** `assets/logo.png` is the approved circular icon that logo.com serves at `/apple-icon.png` (180 px). The Claude manifest points at it. The Codex and Cursor manifests use `assets/cursor-logo.png`.
-   - `assets/logo.svg` is the same icon as an SVG. Its path data is copied unchanged from the mark in logo.com's header, drawn in white on a `#1890FF` circle and placed to match `logo.png`. Change the two together.
+4. **Assets.** `assets/cursor-logo.png` is the only image in the plugin, and every manifest and `server.json` use it. Claude's directory refuses a new plugin that has any image or font besides its icon. Keep the file name, because Cursor's application links to it.
    - OpenAI wants square PNG, JPEG, WebP or SVG icons of 48 to 4,096 px and at most 5 MiB, but its portal rejects a plugin logo over 1,024 px or 1 MiB. [Submission](https://developers.openai.com/plugins/deploy/submission)
-   - Claude allows PNG, JPEG, GIF, WebP and SVG, and holds `.ico` files for a reviewer.
    - Ask for new brand artwork rather than drawing it.
 5. **End-user skills (optional).** Add `skills/<name>/SKILL.md` only for a workflow the tools don't make obvious, such as how to brief a logo design. Every skill ships to users, so keep each one short. With skills, Codex also needs `"skills": "./skills/"`.
 6. **Marketplaces.** All three are named `logo-plugins`, so the plugin installs as `logo-com@logo-plugins` in Claude Code and Codex.
@@ -45,6 +43,10 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
    - `.agents/plugins/marketplace.json` has `name`, `interface.displayName`, and entries with `source: {"source": "local", "path": "./plugins/logo-com"}`, `policy.installation` (`AVAILABLE`), `policy.authentication` (`ON_INSTALL` or `ON_USE`) and `category`. [Build](https://developers.openai.com/plugins/build/plugins)
    - `.cursor-plugin/marketplace.json` is Cursor's. See [Cursor](#cursor).
    - Use the same `category` as the Codex manifest. OpenAI doesn't publish the list of allowed values. Canva, Figma and Adobe use `Creativity` in the `openai-curated` marketplace. Confirm it in the dashboard when submitting.
+
+## Antigravity
+
+Google Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`, and shares `README.md` and `skills/`. Its Marketplace needs `name`, `displayName`, `description`, `version`, `logo`, `suggestedPrompts` (up to 3) and `author`. Raise `version` with the other manifests. If you have the `agy` command, run `agy plugin validate ./plugins/logo-com` and expect a warning about `.mcp.json`, which Antigravity ignores. [Reference](https://antigravity.google/docs/build-plugins)
 
 ## Validate
 
