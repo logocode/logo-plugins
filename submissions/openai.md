@@ -25,7 +25,7 @@ Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or 
 
 ## Capabilities and limits
 
-The [README](../plugins/logo-com/README.md#tools) lists the 25 server tools. The two additions use the existing account and organization. A read-only connection can check an owned import. Saving requires write access, a role that can create logos and room under the saved logo limit. Conversion can consume AI allowance.
+The [README](../plugins/logo-com/README.md#tools) lists the 26 server tools. The two additions use the existing account and organization. A read-only connection can check an owned import. Saving requires write access, a role that can create logos and room under the saved logo limit. Conversion can consume AI allowance.
 
 | Tool | Read only | Destructive | Open world | Idempotent |
 | --- | --- | --- | --- | --- |
