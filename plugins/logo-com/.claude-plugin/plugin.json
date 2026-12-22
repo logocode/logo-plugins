@@ -1,8 +1,8 @@
 {
   "name": "logo-com",
   "displayName": "LOGO.com",
-  "version": "0.1.10",
-  "description": "Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account.",
+  "version": "0.1.11",
+  "description": "LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -20,7 +20,13 @@
     "website logo",
     "logo import",
     "upload logo",
-    "brand kit"
+    "brand kit",
+    "logo design",
+    "website builder",
+    "website",
+    "landing page",
+    "domain name",
+    "domain availability"
   ],
   "icon": "./assets/logo.png",
   "supportUrl": "https://help.logo.com",

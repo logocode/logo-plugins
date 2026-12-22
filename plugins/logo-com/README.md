@@ -1,10 +1,10 @@
 # LOGO.com
 
-Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards. The plugin connects to the [LOGO.com](https://logo.com) Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
+Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards. LOGO.com is also a logo maker and website builder, so you can design a new logo, build a website and check domain names from the same chat. The plugin connects to the [LOGO.com](https://logo.com) Model Context Protocol (MCP) server at `https://mcp.logo.com/mcp`.
 
 ## Import a logo
 
-Attach a PNG, JPEG, WebP or SVG under 10 MB and give your business name. If your app can't pass the image, attach the exported file or share a direct HTTPS link to it. The link must open the image itself without redirects.
+Attach a PNG, JPEG, WebP or SVG under 10 MB and give your business name. If your app can't pass the image, attach the exported file or share a direct HTTPS link to it. In Claude, use a direct link. The link must open the image itself without redirects.
 
 **Importing automatically saves your logo and creates a public brand profile.** Only include contact details and social links you want to share publicly. You can also add a slogan, industry, up to five hex colors, a background color, up to ten font families, a business description and brand values.
 

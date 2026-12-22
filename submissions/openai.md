@@ -1,13 +1,13 @@
 # LOGO.com OpenAI review materials
 
-Draft 0.1.10 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). No upload or submission has been made. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Draft 0.1.11 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). No upload or submission has been made. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 
 | Field | Value |
 | --- | --- |
 | Plugin identifier | `logo-com` |
-| Package version | `0.1.10` |
+| Package version | `0.1.11` |
 | Display name | LOGO.com |
 | Subtitle | Logos, websites & domains |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
@@ -21,7 +21,7 @@ Draft 0.1.10 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugi
 
 ## Release notes
 
-Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile.
+Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile. Separate skills cover creating a logo, importing one and building a website.
 
 ## Capabilities and limits
 
@@ -102,7 +102,7 @@ Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped b
 
 ## Package handoff
 
-The portable OpenAI draft has one `logo-com` folder with the README, skill and referenced icon. The checked-in Codex manifest uses `./.mcp.json`. For the portable draft, copy the manifest to `plugin.json` at the folder root, omit the top-level `skills` and `mcpServers` paths and move `interface` to `extensions.com.openai.interface` alongside `review` and `publication`.
+The portable OpenAI draft has one `logo-com` folder with the README, skills and referenced icon. The checked-in Codex manifest uses `./.mcp.json`. For the portable draft, copy the manifest to `plugin.json` at the folder root, omit the top-level `skills` and `mcpServers` paths and move `interface` to `extensions.com.openai.interface` alongside `review` and `publication`.
 
 In the draft's `mcp.json`, set the `logo-com` server type to `streamable-http`, retain `https://mcp.logo.com/mcp` and add this block to the server:
 

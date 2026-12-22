@@ -27,13 +27,13 @@ Cursor merges `plugins/logo-com/.cursor-plugin/plugin.json` over the marketplace
 | - | - |
 | `name` | `logo-com` |
 | `displayName` | LOGO.com. The reference doesn't list this field, but Cursor's plugin template sets it and Cursor 3.24.9 reads it. |
-| `description` | Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account. |
-| `version` | 0.1.10 |
+| `description` | LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available. |
+| `version` | 0.1.11 |
 | `author` | LOGO.com |
 | `homepage` | https://logo.com |
 | `repository` | https://github.com/logocode/logo-plugins |
 | `license` | MIT |
-| `keywords` | logo, branding, brand, design, logo maker, visual identity, website logo, logo import, upload logo, brand kit |
+| `keywords` | logo, branding, brand, design, logo maker, visual identity, website logo, logo import, upload logo, brand kit, logo design, website builder, website, landing page, domain name, domain availability |
 | `logo` | `assets/cursor-logo.png` |
 
 Cursor turns the relative `logo` path into a raw.githubusercontent.com URL at the listed commit.
@@ -41,7 +41,7 @@ Cursor turns the relative `logo` path into a raw.githubusercontent.com URL at th
 What the plugin installs:
 
 - The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from `mcp.json`. The [tool list](../plugins/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
-- The `create-logo` skill, from `skills/create-logo/SKILL.md`.
+- The `create-logo`, `import-logo` and `build-website` skills, from `skills/`.
 
 ### Example prompts
 
@@ -98,20 +98,20 @@ In that test, Cursor registered a client as soon as it loaded the plugin, before
 
 ## Submission checklist
 
-Checked on 2026-10-09 against the [submission checklist](https://cursor.com/docs/reference/plugins) and with Cursor's template validator, `scripts/validate-template.mjs` from [cursor/plugin-template](https://github.com/cursor/plugin-template) at commit `46216072`.
+Checked on 2026-12-22 against the [submission checklist](https://cursor.com/docs/reference/plugins) and with Cursor's template validator, `scripts/validate-template.mjs` from [cursor/plugin-template](https://github.com/cursor/plugin-template) at commit `46216072`.
 
 | Item | Status |
 | - | - |
 | Valid `.cursor-plugin/plugin.json` manifest | Pass |
 | `name` is unique, lowercase and kebab-case | Pass. `logo-com` is the only plugin in this marketplace. Clashes with other public plugins weren't checked. |
 | `description` explains the plugin's purpose | Pass |
-| Every component has valid files and frontmatter | Pass. `create-logo` has `name` and `description`, and `mcp.json` parses. |
+| Every component has valid files and frontmatter | Pass. `create-logo`, `import-logo` and `build-website` each have `name` and `description`, and `mcp.json` parses. |
 | Logo committed and referenced by relative path | Draft uses `assets/cursor-logo.png` |
 | `README.md` documents usage and configuration | Pass. `plugins/logo-com/README.md` |
 | Agent Plugins conform to the Agent Plugins schemas | Not applicable. This is a Cursor Plugin, not an Agent Plugin with a root `plugin.json`. |
 | Every `${VAR}` in `mcp.json` is declared in the manifest | Not applicable. `mcp.json` has no variables. |
 | Manifest paths are relative, with no `..` or absolute paths | Pass |
-| Tested locally | Partly. Cursor 3.24.9 loaded the plugin from `~/.cursor/plugins/local/logo-com`. It found the `logo-com` server and showed it as needing authentication. That test pointed `mcp.json` at a local stand-in, because loading the real URL registers a production client (ENG-9751). The skill and logo in **Customize** weren't checked by eye, because screenshots were blocked. |
+| Tested locally | Partly. On 2026-10-09, before this version's skills, `placement` and `mcpServers` path, Cursor 3.24.9 loaded the plugin from `~/.cursor/plugins/local/logo-com`. It found the `logo-com` server and showed it as needing authentication. That test pointed `mcp.json` at a local stand-in, because loading the real URL registers a production client (ENG-9751). The skill and logo in **Customize** weren't checked by eye, because screenshots were blocked. |
 | Repo has `.cursor-plugin/marketplace.json` at its root with unique plugin names | Pass |
 
 No official JSON schema exists for `.cursor-plugin/plugin.json` or `marketplace.json`. The [Agent Plugins schemas](https://agent-plugins.org/schemas) cover the root `plugin.json` format, which this package doesn't use.
@@ -119,7 +119,7 @@ No official JSON schema exists for `.cursor-plugin/plugin.json` or `marketplace.
 ## Remaining before submission
 
 - With Harrison's OK, run ENG-9751. Sign in from Cursor desktop, Cursor web and Grok Bot with a premium account, run `list_logos`, and record the results here.
-- Check in Cursor's **Customize** that the plugin shows as LOGO.com with its logo and the `create-logo` skill.
+- Check in Cursor's **Customize** that the plugin shows as LOGO.com with its logo and the `create-logo`, `import-logo` and `build-website` skills.
 - Confirm the existing `assets/cursor-logo.png` renders in the listing.
 - Get Harrison's OK, then submit under ENG-9753.
 
