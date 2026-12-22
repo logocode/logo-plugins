@@ -36,7 +36,7 @@ Sign in to LOGO.com and choose an organization. Choose View and make changes to 
 ### Use cases
 
 - **Primary use cases:** importing existing artwork for branding, browsing saved logos and their brand assets, building and previewing a website draft, and checking a domain's website and business email setup.
-- **Before connecting:** a LOGO.com account. Account summaries work on free plans. Imports require write access and a saved logo slot. Conversion can use AI allowance. Logo generation uses existing AI credits, and publishing or connecting a domain needs an eligible paid plan.
+- **Before connecting:** a LOGO.com account on any plan, including Free. Imports require write access and a saved logo slot. Conversion can use AI allowance. Generating logos and building or editing websites use the AI allowance the account already has, and publishing or connecting a domain needs an eligible paid plan.
 - **Reads or writes:** both.
 
 | Tool | Reads or writes | Annotations |
@@ -72,7 +72,7 @@ The three original prompts were run on the reviewer account on 2026-12-15. Both 
 ### Company and authentication
 
 - **Company:** LOGO.com, https://logo.com. Enter the primary contact for review updates only in the portal.
-- **Authentication:** OAuth with dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata. The user chooses View only or View and make changes at consent. The authorization server at `https://logo.com` supports S256 PKCE.
+- **Authentication:** OAuth with client ID metadata documents or dynamic client registration. The server answers unauthenticated requests with `401` and a `WWW-Authenticate` header naming its resource metadata. The user chooses View only or View and make changes at consent. The authorization server at `https://logo.com` supports S256 PKCE.
 - **Redirect URIs the authorization server must accept** ([authentication](https://claude.com/docs/connectors/building/authentication)):
   - `https://claude.ai/api/mcp/auth_callback` for claude.ai, the desktop and mobile apps, and Cowork.
   - `http://localhost/callback` and `http://127.0.0.1/callback` on any port, for Claude Code.
@@ -86,7 +86,7 @@ The three original prompts were run on the reviewer account on 2026-12-15. Both 
 
 ### Test account
 
-Enter all of this only in the portal, never in this repo:
+Don't enter credentials in the portal or commit them here. If the listing goes to Verified review, a reviewer asks for test access by email. [Submission](https://claude.com/docs/connectors/building/submission) Have this ready:
 
 - credentials for a premium account populated with sample logos, with known colors, fonts and working downloads
 - a free saved logo slot and enough AI usage for conversion and generation
@@ -98,8 +98,8 @@ You must also confirm in the form that you ran every tool. [Review criteria](htt
 
 All seven are required. Notes on the ones that need thought:
 
-- **AI media generation.** The policy permits "Design-focused software that uses AI models to create visual aids (such as slides, diagrams, charts, UI mockups, logos, or other design assets)", "provided the developer does not offer standalone image generation as a primary service." LOGO.com is a logo and brand design product, not a general image generator, and the tools only make logos. The review criteria page lists only "diagrams, charts, or UI mockups" as allowed design output, so be ready to point the reviewer at the policy wording. [Policy 4B](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
-- **Financial transactions.** The tools don't move money or make purchases. `generate_logos` uses AI credits the account already has.
+- **AI media generation.** The policy permits "Design-focused software that uses AI models to create visual aids (such as slides, diagrams, charts, UI mockups, logos, or other design assets)", "provided the developer does not offer standalone image generation as a primary service." LOGO.com is a logo and brand design product, not a general image generator, and the tools make logos and websites, not standalone images. The review criteria page lists only "diagrams, charts, or UI mockups" as allowed design output, so be ready to point the reviewer at the policy wording. [Policy 4B](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
+- **Financial transactions.** The tools don't move money or make purchases. Generating logos and building or editing websites use the AI allowance the account already has. Converting imported artwork can also use it.
 - **Prompt injection.** Tool descriptions come from the server. Check that none tell Claude to call tools the user didn't ask for, or promote LOGO.com products.
 - **Conversation data.** The server must not log or keep conversation content beyond what the tools need. [Policy 1D](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
 - **Public documentation.** This must be live by the publish date. The plugin README covers the tools, requirements, troubleshooting and support. [Policy 3C](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy)
@@ -141,15 +141,13 @@ Checked on 2026-10-07 against the [pre-submission checklist](https://claude.com/
 | File types: JSON, Markdown, one PNG and one SVG. No `.ico` | Pass. The SVG, added on 2026-10-09 for Cursor, passes strict validation. |
 | No secrets or credentials | Pass |
 
-A plugin with only a connector is complete, but the docs say most product plugins also ship skills. [What to build](https://claude.com/docs/connectors/building/what-to-build) Decide on PR #3, which adds a `create-logo` skill, before submitting.
+A plugin with only a connector is complete, but the docs say most product plugins also ship skills. [What to build](https://claude.com/docs/connectors/building/what-to-build)
 
-## Remaining before submission
+## Remaining steps
 
 - Remove the six `migration-test` DNS records from the reviewer account's domain, which predate it.
 - After the server's annotation change deploys, press **Sync from server** and **Update the copy reviewers see**.
-- Settle PR #3 before submitting the plugin bundle, so the README and `plugin.json` the form reads are final.
-- Choose the slug. It can't change after publishing.
 
 ## Review outcome
 
-Not submitted yet. Record the outcome and the reviewer's feedback here.
+Connector: listed. Plugin bundle: status not recorded. Record reviewer feedback here.
