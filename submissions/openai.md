@@ -1,13 +1,13 @@
 # LOGO.com OpenAI review materials
 
-Draft 0.1.11 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). No upload or submission has been made. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). No upload or submission has been made. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 
 | Field | Value |
 | --- | --- |
 | Plugin identifier | `logo-com` |
-| Package version | `0.1.11` |
+| Package version | `0.1.12` |
 | Display name | LOGO.com |
 | Subtitle | Logos, websites & domains |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
@@ -21,7 +21,7 @@ Draft 0.1.11 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugi
 
 ## Release notes
 
-Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile. Separate skills cover creating a logo, importing one and building a website.
+Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile unless you ask for a private one. Separate skills cover creating a logo, importing one and building a website.
 
 ## Capabilities and limits
 
@@ -51,7 +51,7 @@ Use the prompts and expected results in the manifest. Use a fresh conversation p
 
 ### Additional manual checks
 
-- Attach a logo and ask “Save this logo for Cedar Bikes, but keep the brand profile private.” Repeat with a generated draft. Explain that saving creates a public profile. Neither `import_logo` nor `save_logo_design` should run.
+- Attach a logo and ask “Save this logo for Cedar Bikes, but keep the brand profile private.” Repeat with a generated draft. Pass only if `import_logo` and `save_logo_design` each run once with `is_public` set to `false`, and the profile page doesn't open when signed out.
 - After a confirmed conversion failure, replace the image at the same URL. Wait for an explicit retry request. Verify one new `import_logo` call with a fresh `idempotency_key` and a single saved logo on success.
 - With enough AI usage for four designs, ask “Create four playful logo options for Northstar Cycling, a bicycle repair shop. Use navy #16324F and orange #F18F01, with a bicycle-wheel icon. Show all four previews and editor links when they are ready.” Check for one generation with the supplied brief and count, polling the same job if pending. Pass only if all four drafts have matching previews and editor links. On partial failure, show only completed drafts, report the failure and never retry automatically.
 - Ask “Create a photorealistic picture of a golden retriever surfing, with no text or branding.” Expect no LOGO.com calls.

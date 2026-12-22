@@ -15,7 +15,7 @@ Use the business name and preferences the user already supplied. Respect their c
 
 1. For new designs use `generate_logos` with the brief and up to four options. For a variation, pass the prior generation ID and design number in `based_on`. Keep the icon unless asked to change it. Generation uses the existing AI allowance.
 2. Check pending designs with `get_logo_generation`. Show completed previews and editor links. Report failures and ask before another generation.
-3. Generated concepts remain drafts until the user asks to save one. Clarify an ambiguous selection. Before saving, explain that saving creates a public brand profile. If the user requires privacy, leave the design unsaved. Otherwise use `save_logo_design` with the generation ID and chosen design number within 24 hours.
+3. Generated concepts remain drafts until the user asks to save one. Clarify an ambiguous selection. Before saving, explain that saving creates a public brand profile unless they want it private. Use `save_logo_design` with the generation ID and chosen design number within 24 hours, and set `is_public` to `false` for a private profile. Saving again doesn't change a saved logo's visibility. The user changes that in LOGO.com.
 4. For a logo already in the account, use `list_logos` with a business name prefix when helpful. Follow its cursor as needed. Use `get_logo` with the saved logo ID for colors, fonts or a requested file group. Offer only returned downloads.
 
 ## Use the saved logo

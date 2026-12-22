@@ -29,7 +29,7 @@ LOGO.com is a logo maker and website builder for small businesses. Tell Claude y
 
 Already have a logo, perhaps one you made in ChatGPT or another AI app? Give Claude your business name and a direct HTTPS link to the image. PNG, JPEG, WebP and SVG files under 10 MB work. LOGO.com turns the artwork into editable vector shapes and saves it with any colors, fonts and slogan you add.
 
-Saving or importing a logo creates a public brand profile. Only include contact details and social links you want to share publicly.
+Saving or importing a logo creates a public brand profile. Only include contact details and social links you want to share publicly, or ask Claude to keep the profile private.
 
 Find your saved logos and get their colors, fonts and files. Build a website or landing page from a short brief or a saved logo, preview the private draft, ask for changes and publish it when you choose. Check whether a domain name is available, connect a domain you own, and check your website and business email setup. You can also see site traffic, form submissions, your plan and remaining AI usage.
 
@@ -43,12 +43,12 @@ Sign in to LOGO.com and choose an organization. Choose View and make changes to 
 
 | Tool | Reads or writes | Annotations |
 | --- | --- | --- |
-| `import_logo` | Fetches an image and saves a logo and public profile | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
+| `import_logo` | Fetches an image and saves a logo and a brand profile, public by default | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
 | `get_logo_import` | Checks the caller's import | `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false` |
 | `get_account`, `list_logos`, `get_logo`, `get_logo_generation`, `get_site`, `get_domain`, `get_site_run`, `view_site`, `get_site_traffic`, `list_form_submissions`, `get_subscriptions`, `list_invoices`, `get_invoice_receipt` | Read | `readOnlyHint: true` |
 | `check_domain_health`, `search_domains` | Public lookup | `readOnlyHint: true`, `openWorldHint: true` |
 | `generate_logos`, `build_site` | Create a draft | `readOnlyHint: false`, `destructiveHint: false` |
-| `save_logo_design` | Saves a selected logo and creates a public brand profile | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
+| `save_logo_design` | Saves a selected logo and creates a brand profile, public by default | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
 | `apply_domain_fix` | Add approved missing DNS records | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
 | `edit_site`, `stop_site_run` | Change a draft or stop work | `destructiveHint: true` |
 | `publish_site`, `unpublish_site` | Puts the draft live, or takes the site offline, on request | `destructiveHint: true`, `openWorldHint: true` |
@@ -122,7 +122,7 @@ The form reads the listing from `plugins/logo-com/.claude-plugin/plugin.json` an
 
 Data handling answers:
 
-- **Reads or stores personal data:** LOGO.com stores the artwork and brand details supplied for import. The public profile can display supplied contact details and social links. The plugin has no separate store.
+- **Reads or stores personal data:** LOGO.com stores the artwork and brand details supplied for import. A public profile can display supplied contact details and social links. The plugin has no separate store.
 - **Sends data anywhere besides its declared connector:** no.
 - **How long it keeps data:** the import result is available for 24 hours after completion. The saved logo and profile remain in the account. Confirm retention details with the service owner.
 - **Intended for people under 18:** no.

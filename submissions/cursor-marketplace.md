@@ -28,7 +28,7 @@ Cursor merges `plugins/logo-com/.cursor-plugin/plugin.json` over the marketplace
 | `name` | `logo-com` |
 | `displayName` | LOGO.com. The reference doesn't list this field, but Cursor's plugin template sets it and Cursor 3.24.9 reads it. |
 | `description` | LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available. |
-| `version` | 0.1.11 |
+| `version` | 0.1.12 |
 | `author` | LOGO.com |
 | `homepage` | https://logo.com |
 | `repository` | https://github.com/logocode/logo-plugins |

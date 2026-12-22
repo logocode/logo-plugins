@@ -8,7 +8,7 @@ Connect Claude, Codex, ChatGPT or Cursor to [LOGO.com](https://logo.com) to impo
 
 Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards.
 
-In ChatGPT, attach a PNG, JPEG, WebP or SVG under 10 MB. In any app, you can give a direct HTTPS image link instead. Ask “Import this logo for Cedar Bikes.” A successful import saves the artwork and creates a public brand profile. Only include contact details and social links you want to share publicly.
+In ChatGPT, attach a PNG, JPEG, WebP or SVG under 10 MB. In any app, you can give a direct HTTPS image link instead. Ask “Import this logo for Cedar Bikes.” A successful import saves the artwork and creates a public brand profile. Only include contact details and social links you want to share publicly, or ask for the profile to be private.
 
 ## What you'll need
 
