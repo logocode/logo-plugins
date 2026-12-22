@@ -26,7 +26,7 @@ Billing is always read-only. You can see amounts for existing subscriptions and 
 
 - `get_account` Check your plan, remaining AI usage, domains, mailbox setup, websites and saved logo count. Email messages stay private.
 - `list_logos` Find saved logos by the start of a business name or browse 50 per page. Includes previews and editor links.
-- `get_logo` Get colors, fonts, previews and downloads allowed by your plan. Options include PNG, SVG, PDF, animation where available, monochrome and transparent variants, favicons, social images and ZIP files.
+- `get_logo` Get colors, fonts, previews, the public brand page link and downloads allowed by your plan. Options include PNG, SVG, PDF, animation where available, monochrome and transparent variants, favicons, social images and ZIP files.
 - `get_logo_import` Check the same import for up to 25 seconds. Results are available for 24 hours after completion.
 - `get_logo_generation` Check an existing generation and see the designs that are ready.
 - `get_site` Search by site name or subdomain, browse 10 per page or inspect one site and its publication and domain status.
@@ -50,6 +50,7 @@ Billing is always read-only. You can see amounts for existing subscriptions and 
 - `edit_site` Revise an existing website draft.
 - `stop_site_run` Stop a queued or running build or edit. Completed changes stay in the draft.
 - `publish_site` Publish the current draft at its public address on request. Requires a paid plan or active trial.
+- `unpublish_site` Take a published website offline on request and keep its draft. Works on any plan.
 - `connect_site_domain` Connect a domain you own. This can replace records for a LOGO.com-managed domain. For external DNS, you get instructions for your provider. Requires a paid plan.
 - `apply_domain_fix` After you approve the preview from the domain health check, add missing records to DNS hosted by LOGO.com. This repair never changes or removes existing records.
 

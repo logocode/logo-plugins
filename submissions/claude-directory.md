@@ -47,10 +47,11 @@ Sign in to LOGO.com and choose an organization. Choose View and make changes to 
 | `get_logo_import` | Checks the caller's import | `readOnlyHint: true`, `destructiveHint: false`, `openWorldHint: false` |
 | `get_account`, `list_logos`, `get_logo`, `get_logo_generation`, `get_site`, `get_domain`, `get_site_run`, `view_site`, `get_site_traffic`, `list_form_submissions`, `get_subscriptions`, `list_invoices`, `get_invoice_receipt` | Read | `readOnlyHint: true` |
 | `check_domain_health`, `search_domains` | Public lookup | `readOnlyHint: true`, `openWorldHint: true` |
-| `generate_logos`, `save_logo_design`, `build_site` | Create a draft or save a selected logo | `readOnlyHint: false`, `destructiveHint: false` |
+| `generate_logos`, `build_site` | Create a draft | `readOnlyHint: false`, `destructiveHint: false` |
+| `save_logo_design` | Saves a selected logo and creates a public brand profile | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
 | `apply_domain_fix` | Add approved missing DNS records | `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: true` |
 | `edit_site`, `stop_site_run` | Change a draft or stop work | `destructiveHint: true` |
-| `publish_site` | Puts the draft live on request | `destructiveHint: true`, `openWorldHint: true` |
+| `publish_site`, `unpublish_site` | Puts the draft live, or takes the site offline, on request | `destructiveHint: true`, `openWorldHint: true` |
 | `connect_site_domain` | Sets a managed domain's records, replacing what the address pointed to | `destructiveHint: true`, `openWorldHint: true` |
 
 Every tool has a `title`. Annotations come from the server, so fix flags there, not here. After a server change, press **Sync from server** and **Update the copy reviewers see** in the portal. [Review criteria](https://claude.com/docs/connectors/building/review-criteria)
