@@ -10,7 +10,13 @@
     {
       "name": "logo-com",
       "source": "./plugins/logo-com",
-      "description": "Import or design a logo, build a website and manage domains with LOGO.com."
+      "description": "Import or design a logo, build a website and manage domains with LOGO.com.",
+      "mcpServers": {
+        "logo-com": {
+          "url": "https://mcp.logo.com/mcp",
+          "placement": "server"
+        }
+      }
     }
   ]
 }

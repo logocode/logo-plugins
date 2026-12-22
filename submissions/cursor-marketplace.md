@@ -40,7 +40,7 @@ Cursor turns the relative `logo` path into a raw.githubusercontent.com URL at th
 
 What the plugin installs:
 
-- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from `mcp.json`. The [tool list](../plugins/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
+- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from the marketplace entry. The [tool list](../plugins/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
 - The `create-logo`, `import-logo` and `build-website` skills, from `skills/`.
 
 ### Example prompts
@@ -54,7 +54,7 @@ For the first example, supply a working direct link to a sample image. Before im
 
 ## Sign-in
 
-The server signs users in with OAuth, through a client ID metadata document or dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata. Since 2026-12-04 it names no scope, because a connection covers every tool. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to `mcp.json`. [MCP in Cursor](https://cursor.com/docs/mcp)
+The server signs users in with OAuth, through a client ID metadata document or dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata. Since 2026-12-04 it names no scope, because a connection covers every tool. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to the server entry. [MCP in Cursor](https://cursor.com/docs/mcp)
 
 ### Redirect URIs
 
@@ -105,13 +105,13 @@ Checked on 2026-12-22 against the [submission checklist](https://cursor.com/docs
 | Valid `.cursor-plugin/plugin.json` manifest | Pass |
 | `name` is unique, lowercase and kebab-case | Pass. `logo-com` is the only plugin in this marketplace. Clashes with other public plugins weren't checked. |
 | `description` explains the plugin's purpose | Pass |
-| Every component has valid files and frontmatter | Pass. `create-logo`, `import-logo` and `build-website` each have `name` and `description`, and `mcp.json` parses. |
+| Every component has valid files and frontmatter | Pass. `create-logo`, `import-logo` and `build-website` each have `name` and `description`. |
 | Logo committed and referenced by relative path | Draft uses `assets/cursor-logo.png` |
 | `README.md` documents usage and configuration | Pass. `plugins/logo-com/README.md` |
 | Agent Plugins conform to the Agent Plugins schemas | Not applicable. This is a Cursor Plugin, not an Agent Plugin with a root `plugin.json`. |
-| Every `${VAR}` in `mcp.json` is declared in the manifest | Not applicable. `mcp.json` has no variables. |
+| Every `${VAR}` in the MCP config is declared in the manifest | Not applicable. It has no variables. |
 | Manifest paths are relative, with no `..` or absolute paths | Pass |
-| Tested locally | Partly. On 2026-10-09, before this version's skills, `placement` and `mcpServers` path, Cursor 3.24.9 loaded the plugin from `~/.cursor/plugins/local/logo-com`. It found the `logo-com` server and showed it as needing authentication. That test pointed `mcp.json` at a local stand-in, because loading the real URL registers a production client (ENG-9751). The skill and logo in **Customize** weren't checked by eye, because screenshots were blocked. |
+| Tested locally | Partly. On 2026-10-09, before this version's skills, `placement` and marketplace `mcpServers`, Cursor 3.24.9 loaded the plugin from `~/.cursor/plugins/local/logo-com`. It found the `logo-com` server and showed it as needing authentication. That test pointed `mcp.json` at a local stand-in, because loading the real URL registers a production client (ENG-9751). The skill and logo in **Customize** weren't checked by eye, because screenshots were blocked. |
 | Repo has `.cursor-plugin/marketplace.json` at its root with unique plugin names | Pass |
 
 No official JSON schema exists for `.cursor-plugin/plugin.json` or `marketplace.json`. The [Agent Plugins schemas](https://agent-plugins.org/schemas) cover the root `plugin.json` format, which this package doesn't use.

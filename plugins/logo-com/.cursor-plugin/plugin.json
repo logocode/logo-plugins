@@ -27,6 +27,5 @@
     "domain name",
     "domain availability"
   ],
-  "logo": "assets/cursor-logo.png",
-  "mcpServers": "./mcp.json"
+  "logo": "assets/cursor-logo.png"
 }

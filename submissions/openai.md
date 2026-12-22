@@ -17,7 +17,7 @@ Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugi
 | Privacy policy | https://logo.com/privacy-policy |
 | Terms | https://logo.com/terms-and-conditions |
 | MCP endpoint | https://mcp.logo.com/mcp |
-| Icon | `assets/cursor-logo.png`, 2000 x 2000 PNG |
+| Icon | `assets/cursor-logo.png`, 1024 x 1024 PNG, the portal's limit |
 
 ## Release notes
 
@@ -102,25 +102,7 @@ Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped b
 
 ## Package handoff
 
-The portable OpenAI draft has one `logo-com` folder with the README, skills and referenced icon. The checked-in Codex manifest uses `./.mcp.json`. For the portable draft, copy the manifest to `plugin.json` at the folder root, omit the top-level `skills` and `mcpServers` paths and move `interface` to `extensions.com.openai.interface` alongside `review` and `publication`.
-
-In the draft's `mcp.json`, set the `logo-com` server type to `streamable-http`, retain `https://mcp.logo.com/mcp` and add this block to the server:
-
-```json
-"extensions": {
-  "com.openai": {
-    "auth": {
-      "type": "oauth",
-      "authorizationUrl": "https://logo.com/api/v3/authentication/oauth2/authorize",
-      "tokenUrl": "https://logo.com/api/v3/authentication/oauth2/token",
-      "registrationUrl": "https://logo.com/api/v3/authentication/oauth2/register",
-      "client": { "mode": "dcr" }
-    }
-  }
-}
-```
-
-OpenAI requires these fields for a new public submission. Whether an update to the existing listing needs them is unconfirmed. Compare them with the saved settings under **MCPs** in the portal, and keep the saved client mode if it differs. [Authentication](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+Zip one `logo-com` folder with `.codex-plugin/`, `.mcp.json`, `README.md`, `skills/` and the icon, then choose **Upload new version** in the portal. On 2026-12-22 the portal accepted this layout as an update and kept the listing's saved sign-in settings. It rejected a package with only a root `plugin.json` and `mcp.json`.
 
 Exclude installed account bindings and credentials. Preserve portal-generated app bindings in the existing listing.
 
