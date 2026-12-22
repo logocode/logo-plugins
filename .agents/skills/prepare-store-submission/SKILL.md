@@ -49,7 +49,7 @@ Check before handing off:
 - No tool result shows plans, starts a subscription or links to checkout. A link to an informational plans page is allowed.
 - The reviewer account signs in without email or SMS codes, magic links or MFA.
 - The submitter knows about domain verification. The portal gives a token to serve at `https://mcp.logo.com/.well-known/openai-apps-challenge`, which is a server change in LOGO.com's application repo.
-- To make the ZIP, run `zip -r ../../logo-com.zip logo-com` from `plugins/codex`. The repo ignores `*.zip`.
+- To make the ZIP, run `rm -f ../../logo-com.zip && zip -r ../../logo-com.zip logo-com` from `plugins/codex`. The repo ignores `*.zip`.
 
 To draft test cases and annotation answers, OpenAI's `chatgpt-app-submission` skill reads the server code (`codex plugin add openai-developers@openai-curated`). Run it from the server's repo, then copy what's useful into `submissions/openai.md`. It targets an older form, so map its fields onto the current ones.
 
