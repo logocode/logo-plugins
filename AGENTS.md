@@ -25,7 +25,7 @@ The plugin package and all three marketplaces exist. LOGO.com is listed in Claud
 
 ## Rules
 
-- This repo is public. Never commit secrets, tokens, reviewer credentials, customer data or internal URLs. Reviewer credentials go only into each store's submission portal.
+- This repo is public. Never commit secrets, tokens, reviewer credentials, customer data or internal URLs. Give reviewer credentials only to the store, in the way its current docs describe.
 - The plugin's `name`, `logo-com`, is permanent once published, because users install it under that name. Change `displayName` to relabel it.
 - Keep `https://mcp.logo.com/mcp` as the MCP URL. OpenAI fixes a plugin's MCP origin when it's published.
 - Tool names, descriptions and annotations come from the server. Fix them in the server, not by describing different behaviour here.

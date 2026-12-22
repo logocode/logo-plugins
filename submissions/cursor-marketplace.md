@@ -17,7 +17,7 @@ Grok Bot installs plugins from the Cursor Marketplace and follows the team's Cur
 | Plugin name | `logo-com`, permanent once published |
 | Branch | `main` |
 
-The docs don't describe the publish form's fields. Record them here when you submit.
+The form asks for organization name, organization handle (kebab-case), contact email, logotype URL (square SVG or PNG with a background), description, GitHub repository and website URL. You must be signed in.
 
 ## Listing
 
@@ -54,7 +54,7 @@ For the first example, supply a working direct link to a sample image. Before im
 
 ## Sign-in
 
-The server signs users in with OAuth and dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata. Since 2026-12-04 it names no scope, because a connection covers every tool. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to `mcp.json`. [MCP in Cursor](https://cursor.com/docs/mcp)
+The server signs users in with OAuth, through a client ID metadata document or dynamic client registration. Unauthenticated requests get `401` with a `WWW-Authenticate` header that names the resource metadata. Since 2026-12-04 it names no scope, because a connection covers every tool. The authorization server at `https://logo.com` advertises a registration endpoint and S256 PKCE. Add no headers, `auth` block or client ID to `mcp.json`. [MCP in Cursor](https://cursor.com/docs/mcp)
 
 ### Redirect URIs
 
@@ -88,14 +88,12 @@ It didn't include the `cursor://` URI. The same app also contains these redirect
 
 Grok Bot's sign-in hasn't been observed, so its redirect URIs are unconfirmed. Check what each client actually registers before setting the allowlist.
 
-Cursor would skip registration and use its client ID metadata document, `https://cursor.com/oauth/mcp-client.json`, but only if the authorization server advertised `client_id_metadata_document_supported`. `https://logo.com` doesn't.
+Cursor also publishes a client ID metadata document at `https://cursor.com/oauth/mcp-client.json`. `https://logo.com` advertises support for these documents, but accepts only the ones on its allowlist. Before submitting, check that Cursor's is on it.
 
-Cursor registers a client as soon as it loads the plugin, before anyone clicks to sign in. So installing the plugin creates a client registration at `https://logo.com` even if the user never signs in.
+In that test, Cursor registered a client as soon as it loaded the plugin, before anyone clicked to sign in. When Cursor registers this way, installing the plugin creates a client registration at `https://logo.com` even if the user never signs in.
 
 ### Dependencies
 
-- ENG-9556: the redirect allowlist for dynamic client registration must accept Cursor's redirect URIs. If it rejects any URI in the request, the whole registration fails.
-- ENG-9750: Google and email-code sign-in must return to the OAuth consent screen instead of the dashboard.
 - ENG-9751: sign in and run `list_logos` from Cursor desktop, Cursor web and Grok Bot, and record the results here. It creates a production client, so it needs Harrison's OK.
 
 ## Submission checklist
@@ -120,7 +118,6 @@ No official JSON schema exists for `.cursor-plugin/plugin.json` or `marketplace.
 
 ## Remaining before submission
 
-- Land ENG-9556 and ENG-9750.
 - With Harrison's OK, run ENG-9751. Sign in from Cursor desktop, Cursor web and Grok Bot with a premium account, run `list_logos`, and record the results here.
 - Check in Cursor's **Customize** that the plugin shows as LOGO.com with its logo and the `create-logo` skill.
 - Confirm the existing `assets/cursor-logo.png` renders in the listing.

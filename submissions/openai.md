@@ -104,7 +104,25 @@ Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped b
 
 The portable OpenAI draft has one `logo-com` folder with the README, skill and referenced icon. The checked-in Codex manifest uses `./.mcp.json`. For the portable draft, copy the manifest to `plugin.json` at the folder root, omit the top-level `skills` and `mcpServers` paths and move `interface` to `extensions.com.openai.interface` alongside `review` and `publication`.
 
-In the draft's `mcp.json`, set the `logo-com` server type to `streamable-http`, retain `https://mcp.logo.com/mcp` and set the server's `extensions.com.openai.auth.type` to `oauth`. Exclude installed account bindings and credentials. Preserve portal-generated app bindings in the existing listing.
+In the draft's `mcp.json`, set the `logo-com` server type to `streamable-http`, retain `https://mcp.logo.com/mcp` and add this block to the server:
+
+```json
+"extensions": {
+  "com.openai": {
+    "auth": {
+      "type": "oauth",
+      "authorizationUrl": "https://logo.com/api/v3/authentication/oauth2/authorize",
+      "tokenUrl": "https://logo.com/api/v3/authentication/oauth2/token",
+      "registrationUrl": "https://logo.com/api/v3/authentication/oauth2/register",
+      "client": { "mode": "dcr" }
+    }
+  }
+}
+```
+
+OpenAI requires these fields for a new public submission. Whether an update to the existing listing needs them is unconfirmed. Compare them with the saved settings under **MCPs** in the portal, and keep the saved client mode if it differs. [Authentication](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+
+Exclude installed account bindings and credentials. Preserve portal-generated app bindings in the existing listing.
 
 ## Official references
 

@@ -22,7 +22,7 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
 
 1. **MCP config.** `plugins/logo-com/.mcp.json` holds one server, `logo-com`, inside an `mcpServers` object, with `"type": "http"` and `"url": "https://mcp.logo.com/mcp"`. Claude and Codex read this file. Cursor's copy is `mcp.json`; see [Cursor](#cursor).
    - Claude's checklist blocks a remote server without a `type` of `http`, `sse` or `ws`. Codex accepts `http`. [Checklist](https://claude.com/docs/plugins/pre-submission-checklist)
-   - Add no headers, tokens or `oauth` block. Each client registers itself with dynamic client registration. The server needs no scope: its `WWW-Authenticate` header and protected resource metadata name none, and a connection covers every tool. Add no scope settings either, such as `baseScopes` or `defaultScopes` under `extensions["com.openai"].auth`. [Claude](https://claude.com/docs/connectors/building/authentication), [Codex](https://developers.openai.com/codex/mcp)
+   - Add no headers, tokens or `oauth` block. Each client identifies itself with a client ID metadata document or dynamic client registration. The server needs no scope: its `WWW-Authenticate` header and protected resource metadata name none, and a connection covers every tool. Add no scope settings either, such as `baseScopes` or `defaultScopes` under `extensions["com.openai"].auth`. [Claude](https://claude.com/docs/connectors/building/authentication), [Codex](https://developers.openai.com/codex/mcp)
    - If Codex sign-in fails because the token's audience is wrong, add `"oauth_resource": "https://mcp.logo.com/mcp"` to the server. The Codex docs don't cover it, but OpenAI's own Linear package sets it and Claude's validator accepts it.
 2. **Claude manifest.** `.claude-plugin/plugin.json`. [Fields](https://code.claude.com/docs/en/plugins/manifest-reference)
    - Only `name` is required, but claude.ai and Cowork list a plugin only if it has this file. Set `displayName`, `version`, `description`, `author.name`, `homepage`, `repository` and `license`.
@@ -34,8 +34,8 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
    - `interface` needs `displayName` and `shortDescription` (30 characters each for the directory), `longDescription`, `developerName`, `category`, `capabilities` (`[]` if none), `websiteURL`, `supportURL`, `privacyPolicyURL`, `termsOfServiceURL` (all https), `logo`, `composerIcon` and up to 3 `defaultPrompt` entries of up to 128 characters, with no @mentions. `brandColor` needs 2:1 contrast against white.
    - Leave out `apps` and hooks. A ZIP that has them can't be submitted.
    - OpenAI now prefers a root `plugin.json` with OpenAI settings under `extensions.com.openai`, and keeps `.codex-plugin/plugin.json` as a supported fallback. We use the fallback so each host has its own file. Moving is a layout change, so agree it first. [Build](https://developers.openai.com/plugins/build/plugins)
-4. **Assets.** `assets/logo.png` is the approved circular icon that logo.com serves at `/apple-icon.png` (180 px). The Claude and Codex manifests point at it.
-   - `assets/logo.svg` is the same icon as an SVG, for Cursor. Its path data is copied unchanged from the mark in logo.com's header, drawn in white on a `#1890FF` circle and placed to match `logo.png`. Change the two together.
+4. **Assets.** `assets/logo.png` is the approved circular icon that logo.com serves at `/apple-icon.png` (180 px). The Claude manifest points at it. The Codex and Cursor manifests use `assets/cursor-logo.png`.
+   - `assets/logo.svg` is the same icon as an SVG. Its path data is copied unchanged from the mark in logo.com's header, drawn in white on a `#1890FF` circle and placed to match `logo.png`. Change the two together.
    - OpenAI wants square PNG, JPEG, WebP or SVG icons of 48 to 4,096 px and at most 5 MiB. [Submission](https://developers.openai.com/plugins/deploy/submission)
    - Claude allows PNG, JPEG, GIF, WebP and SVG, and holds `.ico` files for a reviewer.
    - Ask for new brand artwork rather than drawing it.
@@ -63,13 +63,13 @@ Cursor reads its own manifest from the same package. Grok Bot installs plugins f
 
 1. **Manifest.** `.cursor-plugin/plugin.json`. Only `name` is required. Set `displayName`, `version`, `description`, `author.name`, `homepage`, `repository`, `license`, `keywords` and `logo`.
    - The reference doesn't list `displayName`, but Cursor's [plugin template](https://github.com/cursor/plugin-template) sets it and Cursor 3.24.9 reads it.
-   - `logo` is a path relative to the plugin folder, `assets/logo.svg`. For a marketplace listing, Cursor turns it into a raw.githubusercontent.com URL at the listed commit.
+   - `logo` is a path relative to the plugin folder, `assets/cursor-logo.png`. For a marketplace listing, Cursor turns it into a raw.githubusercontent.com URL at the listed commit.
    - Leave out `mcpServers`, `skills` and the other component paths. A path in the manifest replaces Cursor's discovery for that component.
    - Every path must be relative, with no `..`.
    - Cursor 3.24.9 looks for `.cursor-plugin/plugin.json` first and then `.claude-plugin/plugin.json`, so without this file it reads the Claude manifest.
 2. **MCP config.** `mcp.json`, with no dot, at the plugin root. It holds one server, `logo-com`, with only `"url": "https://mcp.logo.com/mcp"`. Cursor infers the transport from the URL. [MCP](https://cursor.com/docs/mcp)
    - Keep the server name and URL the same as in `.mcp.json`. Cursor 3.24.9 also reads `.mcp.json`, before `mcp.json`, and accepts its `"type": "http"`. If the two disagree, `.mcp.json` wins.
-   - Add no headers, `auth` block or client ID. Cursor registers itself with dynamic client registration. The redirect URIs it registers are in `submissions/cursor-marketplace.md`.
+   - Add no headers, `auth` block or client ID. Cursor identifies itself with a client ID metadata document or dynamic client registration. The redirect URIs it registers are in `submissions/cursor-marketplace.md`.
 3. **Skills.** Cursor finds each `skills/<name>/SKILL.md`. It needs `name` (kebab-case) and `description` in the frontmatter, which Claude and Codex need anyway.
 4. **Marketplace.** `.cursor-plugin/marketplace.json` needs `name`, `owner.name` and `plugins[]` entries with a unique `name` and a `source` path to the plugin folder. Cursor documents only `name` and `email` for `owner`. The plugin's own manifest overrides the entry's fields.
 

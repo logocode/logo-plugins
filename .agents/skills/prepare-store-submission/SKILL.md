@@ -11,12 +11,12 @@ description: >-
 
 # Prepare a store submission
 
-Agents prepare and a person submits. Claude's and OpenAI's portals need an organization owner's account, and only that person enters reviewer credentials.
+Agents prepare and a person submits. Claude's and OpenAI's portals need an organization owner's account. Only that person handles reviewer credentials.
 
 ## Where things go
 
 - **In this repo:** listing copy, example prompts and test cases, in `submissions/claude-directory.md`, `submissions/openai.md` and `submissions/cursor-marketplace.md`. They become public in the listing anyway.
-- **Only in the portal:** reviewer credentials, reviewer contact details, and anything else from the portals' private fields.
+- **Never in this repo:** reviewer credentials and contact details. OpenAI takes credentials in its portal. Claude's docs say not to put them in the portal.
 
 ## Claude
 
@@ -26,7 +26,7 @@ Prepare:
 - a name (up to 100 characters), a one-liner (up to 200), a description (up to 2,000), 1 to 5 categories, and a URL slug, which is permanent
 - documentation, privacy policy and support URLs
 - at least three example prompts that work on a fresh premium account
-- what users need before connecting: a LOGO.com premium plan
+- what users need before connecting: a LOGO.com account on any plan
 - which tools read and which write
 
 Check before handing off:
@@ -65,7 +65,7 @@ Prepare:
 Check before handing off:
 - The plugin passes the [submission checklist](https://cursor.com/docs/reference/plugins) and Cursor's template validator (see `build-plugin`).
 - Sign-in and `list_logos` work from Cursor desktop, Cursor web and Grok Bot. If the allowlist rejects any one redirect URI in a registration request, the whole registration fails.
-- Design has approved `assets/logo.svg`, because it's the listing's icon.
+- Design has approved `assets/cursor-logo.png`, because it's the listing's icon.
 
 ## Hand off
 
