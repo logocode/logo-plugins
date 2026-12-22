@@ -12,13 +12,13 @@ The plugin package and all three marketplaces exist. LOGO.com is listed in Claud
 | --- | --- |
 | `plugins/logo-com/.claude-plugin/plugin.json` | Claude manifest |
 | `plugins/logo-com/.codex-plugin/plugin.json` | Codex and ChatGPT manifest |
-| `plugins/logo-com/.cursor-plugin/plugin.json` | Cursor manifest, which Grok Bot also uses. It holds the same MCP server inline. |
+| `plugins/logo-com/.cursor-plugin/plugin.json` | Cursor manifest, which Grok Bot also uses. |
 | `plugins/logo-com/.mcp.json` | The MCP server the Claude and Codex manifests point at |
 | `plugins/logo-com/assets/` | Icons, and screenshots if a store asks for them |
 | `plugins/logo-com/skills/` | Skills shipped to end users, if any |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace for this repo |
-| `.cursor-plugin/marketplace.json` | Cursor marketplace for this repo |
+| `.cursor-plugin/marketplace.json` | Cursor marketplace for this repo. Its `logo-com` entry holds the same MCP server with Cursor's `placement` field. |
 | `server.json` | The MCP Registry listing. [How to publish it](submissions/mcp-registry.md) |
 | `submissions/` | Listing copy, example prompts and test cases for each store |
 | `.agents/skills/` | Skills for working on this repo. `.claude/skills` links here, and `CLAUDE.md` links to this file. |
