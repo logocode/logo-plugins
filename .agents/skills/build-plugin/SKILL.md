@@ -1,8 +1,8 @@
 ---
 name: build-plugin
 description: >-
-  Create or change LOGO.com's plugin package (the Claude, Codex and Cursor
-  manifests, .mcp.json and mcp.json, assets and end-user skills) or this repo's
+  Create or change LOGO.com's plugin package (the Claude, Codex, Cursor and
+  Antigravity copies, their manifests and MCP config, assets and end-user skills) or this repo's
   marketplace files, then validate it and install it locally. Use for any edit
   under plugins/ or to a marketplace.json. For store listings, use
   prepare-store-submission instead.
@@ -10,7 +10,7 @@ description: >-
 
 # Build the plugin
 
-One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connects to `https://mcp.logo.com/mcp`, which signs each user in with OAuth the first time they use it.
+Each store has its own copy of the plugin: `plugins/logo-com/` for Claude, and `plugins/codex/logo-com/`, `plugins/cursor/logo-com/` and `plugins/antigravity/logo-com/`. They're separate because Claude's directory refuses a plugin whose icon is named by another store's manifest. Paths in the steps are relative to the store's copy. Every copy connects to `https://mcp.logo.com/mcp`, which signs each user in with OAuth the first time they use it.
 
 ## Before you start
 
@@ -20,7 +20,7 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
 
 ## Steps
 
-1. **MCP config.** `plugins/logo-com/.mcp.json` holds one server, `logo-com`, inside an `mcpServers` object, with `"type": "http"` and `"url": "https://mcp.logo.com/mcp"`. Claude and Codex read this file. Cursor's copy is in `.cursor-plugin/marketplace.json`; see [Cursor](#cursor).
+1. **MCP config.** `.mcp.json` holds one server, `logo-com`, inside an `mcpServers` object, with `"type": "http"` and `"url": "https://mcp.logo.com/mcp"`. Claude and Codex read this file. Cursor's marketplace entry is in `.cursor-plugin/marketplace.json`; see [Cursor](#cursor).
    - Claude's checklist blocks a remote server without a `type` of `http`, `sse` or `ws`. Codex accepts `http`. [Checklist](https://claude.com/docs/plugins/pre-submission-checklist)
    - Add no headers, tokens or `oauth` block. Each client identifies itself with a client ID metadata document or dynamic client registration. The server needs no scope: its `WWW-Authenticate` header and protected resource metadata name none, and a connection covers every tool. Add no scope settings either, such as `baseScopes` or `defaultScopes` under `extensions["com.openai"].auth`. [Claude](https://claude.com/docs/connectors/building/authentication), [Codex](https://developers.openai.com/codex/mcp)
    - If Codex sign-in fails because the token's audience is wrong, add `"oauth_resource": "https://mcp.logo.com/mcp"` to the server. The Codex docs don't cover it, but OpenAI's own Linear package sets it and Claude's validator accepts it.
@@ -34,21 +34,31 @@ One package under `plugins/logo-com/` serves Claude, Codex and Cursor. It connec
    - `interface` needs `displayName` and `shortDescription` (30 characters each for the directory), `longDescription`, `developerName`, `category`, `capabilities` (`[]` if none), `websiteURL`, `supportURL`, `privacyPolicyURL`, `termsOfServiceURL` (all https), `logo`, `composerIcon` and up to 3 `defaultPrompt` entries of up to 128 characters, with no @mentions. `brandColor` needs 2:1 contrast against white.
    - Leave out `apps` and hooks. A ZIP that has them can't be submitted.
    - OpenAI now prefers a root `plugin.json` with OpenAI settings under `extensions.com.openai`, and keeps `.codex-plugin/plugin.json` as a supported fallback. We use the fallback so each host has its own file. Moving is a layout change, so agree it first. [Build](https://developers.openai.com/plugins/build/plugins)
-4. **Assets.** `assets/cursor-logo.png` is the only image in the plugin, and every manifest and `server.json` use it. Claude's directory refuses a new plugin that has any image or font besides its icon. Keep the file name, because Cursor's application links to it.
+4. **Assets.** `assets/cursor-logo.png` is the only image, and it's identical in every copy. Claude's directory refuses a new plugin that has any other image or font. It also refuses one where a file besides `.claude-plugin/plugin.json` names the icon. Keep the file name and Claude's copy where they are, because Cursor's application and `server.json` link to `plugins/logo-com/assets/cursor-logo.png`.
    - OpenAI wants square PNG, JPEG, WebP or SVG icons of 48 to 4,096 px and at most 5 MiB, but its portal rejects a plugin logo over 1,024 px or 1 MiB. [Submission](https://developers.openai.com/plugins/deploy/submission)
    - Ask for new brand artwork rather than drawing it.
 5. **End-user skills (optional).** Add `skills/<name>/SKILL.md` only for a workflow the tools don't make obvious, such as how to brief a logo design. Every skill ships to users, so keep each one short. With skills, Codex also needs `"skills": "./skills/"`.
 6. **Marketplaces.** All three are named `logo-plugins`, so the plugin installs as `logo-com@logo-plugins` in Claude Code and Codex.
    - `.claude-plugin/marketplace.json` needs `name`, `owner.name`, and `plugins[]` entries with `name` and a `source` starting with `./`. Add a `description`, or validate warns. Some names are reserved. [Reference](https://code.claude.com/docs/en/plugins/marketplace-reference)
-   - `.agents/plugins/marketplace.json` has `name`, `interface.displayName`, and entries with `source: {"source": "local", "path": "./plugins/logo-com"}`, `policy.installation` (`AVAILABLE`), `policy.authentication` (`ON_INSTALL` or `ON_USE`) and `category`. [Build](https://developers.openai.com/plugins/build/plugins)
+   - `.agents/plugins/marketplace.json` has `name`, `interface.displayName`, and entries with `source: {"source": "local", "path": "./plugins/codex/logo-com"}`, `policy.installation` (`AVAILABLE`), `policy.authentication` (`ON_INSTALL` or `ON_USE`) and `category`. [Build](https://developers.openai.com/plugins/build/plugins)
    - `.cursor-plugin/marketplace.json` is Cursor's. See [Cursor](#cursor).
    - Use the same `category` as the Codex manifest. OpenAI doesn't publish the list of allowed values. Canva, Figma and Adobe use `Creativity` in the `openai-curated` marketplace. Confirm it in the dashboard when submitting.
 
 ## Antigravity
 
-Google Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`, and shares `README.md` and `skills/`. Its Marketplace needs `name`, `displayName`, `description`, `version`, `logo`, `suggestedPrompts` (up to 3) and `author`. Raise `version` with the other manifests. If you have the `agy` command, run `agy plugin validate ./plugins/logo-com` and expect a warning about `.mcp.json`, which Antigravity ignores. [Reference](https://antigravity.google/docs/build-plugins)
+Google Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`. Its Marketplace needs `name`, `displayName`, `description`, `version`, `logo`, `suggestedPrompts` (up to 3) and `author`. Raise `version` with the other manifests. If you have the `agy` command, run `agy plugin validate ./plugins/antigravity/logo-com`. [Reference](https://antigravity.google/docs/build-plugins)
 
 ## Validate
+
+Check first that the copies match. This prints nothing when they do:
+
+```sh
+for store in codex cursor antigravity; do
+  for part in README.md skills assets; do
+    diff -r "plugins/logo-com/$part" "plugins/$store/logo-com/$part"
+  done
+done
+```
 
 1. Claude: `claude plugin validate --strict ./plugins/logo-com`, then `claude plugin validate --strict .` for the marketplace. A marketplace run doesn't check the plugin's own files.
 2. Codex has no validate command. Some versions of `$plugin-creator` ship `scripts/validate_plugin.py`, but it isn't always installed, and it wrongly rejects `interface.supportURL`, which the submission page requires. Validate by installing (step 3) and checking that `codex mcp get logo-com` shows the server.
@@ -61,12 +71,12 @@ Google Antigravity reads `.antigravity-plugin/plugin.json` and `mcp_config.json`
 
 ## Cursor
 
-Cursor reads its own manifest from the same package. Grok Bot installs plugins from the Cursor Marketplace, so this covers it too. [Reference](https://cursor.com/docs/reference/plugins)
+Cursor reads its own copy, `plugins/cursor/logo-com/`. Grok Bot installs plugins from the Cursor Marketplace, so this covers it too. [Reference](https://cursor.com/docs/reference/plugins)
 
 1. **Manifest.** `.cursor-plugin/plugin.json`. Only `name` is required. Set `displayName`, `version`, `description`, `author.name`, `homepage`, `repository`, `license`, `keywords` and `logo`.
    - The reference doesn't list `displayName`, but Cursor's [plugin template](https://github.com/cursor/plugin-template) sets it and Cursor 3.24.9 reads it.
    - `logo` is a path relative to the plugin folder, `assets/cursor-logo.png`. For a marketplace listing, Cursor turns it into a raw.githubusercontent.com URL at the listed commit.
-   - Leave out `mcpServers`, because the marketplace entry sets it. Claude's directory blocks `placement` anywhere in the plugin folder. Leave out `skills` and the other component paths. A path in the manifest replaces Cursor's discovery for that component.
+   - Leave out `mcpServers`, because the marketplace entry sets it. Leave out `skills` and the other component paths. A path in the manifest replaces Cursor's discovery for that component.
    - Every path must be relative, with no `..`.
    - Cursor 3.24.9 looks for `.cursor-plugin/plugin.json` first and then `.claude-plugin/plugin.json`, so without this file it reads the Claude manifest.
 2. **MCP config.** The `mcpServers` object in the `logo-com` entry of `.cursor-plugin/marketplace.json`, which Cursor [merges with the manifest](https://cursor.com/docs/reference/plugins). It holds one server, `logo-com`, with `"url": "https://mcp.logo.com/mcp"` and `"placement": "server"`. Cursor infers the transport from the URL. Cursor's public docs don't cover `placement`. Cursor's own [Plaud wrapper](https://github.com/cursor/plugins/blob/main/third_party/plaud/CHANGELOG.md) says Grok Bot shows no sign-in card without it. [MCP](https://cursor.com/docs/mcp)
@@ -87,7 +97,7 @@ Cursor reads its own manifest from the same package. Grok Bot installs plugins f
 3. Install a local copy, then open **Customize** in Cursor and check for LOGO.com, the three skills and the `logo-com` MCP server. [Test locally](https://cursor.com/docs/plugins#test-plugins-locally)
    ```sh
    mkdir -p ~/.cursor/plugins/local
-   cp -R plugins/logo-com ~/.cursor/plugins/local/
+   cp -R plugins/cursor/logo-com ~/.cursor/plugins/local/
    ```
    - Copy the folder. Cursor skips a symlink that points outside `~/.cursor/plugins/local`.
    - Cursor 3.24.9 loads the folder within seconds, without a reload. It connects to the MCP server at once and registers an OAuth client with `https://logo.com` before anyone clicks to sign in. While new production clients aren't wanted (ENG-9751), leave out `.mcp.json`, or point it at a local stand-in.

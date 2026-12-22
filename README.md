@@ -60,7 +60,7 @@ Until then, you can load it in Cursor from a copy of this repo:
 ```sh
 git clone https://github.com/logocode/logo-plugins.git
 mkdir -p ~/.cursor/plugins/local
-cp -R logo-plugins/plugins/logo-com ~/.cursor/plugins/local/
+cp -R logo-plugins/plugins/cursor/logo-com ~/.cursor/plugins/local/
 ```
 
 Cursor picks up the folder within a few seconds. If it doesn't, run **Developer: Reload Window**. Then open **Customize** and sign in to the `logo-com` MCP server. Copy the folder rather than linking it, because Cursor skips symlinks that point outside `~/.cursor/plugins/local`. On Teams and Enterprise plans, an admin controls whether local plugins load, and on Enterprise they're off by default.

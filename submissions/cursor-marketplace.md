@@ -13,7 +13,7 @@ Grok Bot installs plugins from the Cursor Marketplace and follows the team's Cur
 | Submit at | https://cursor.com/marketplace/publish |
 | Repository | https://github.com/logocode/logo-plugins (public) |
 | Marketplace manifest | `.cursor-plugin/marketplace.json`, marketplace `logo-plugins` |
-| Plugin folder | `plugins/logo-com` |
+| Plugin folder | `plugins/cursor/logo-com` |
 | Plugin name | `logo-com`, permanent once published |
 | Branch | `main` |
 
@@ -21,7 +21,7 @@ The form asks for organization name, organization handle (kebab-case), contact e
 
 ## Listing
 
-Cursor merges `plugins/logo-com/.cursor-plugin/plugin.json` over the marketplace entry, with the manifest's values taking precedence. The checklist also asks for a README that documents usage, which is `plugins/logo-com/README.md`.
+Cursor merges `plugins/cursor/logo-com/.cursor-plugin/plugin.json` over the marketplace entry, with the manifest's values taking precedence. The checklist also asks for a README that documents usage, which is `plugins/cursor/logo-com/README.md`.
 
 | Field | Value |
 | - | - |
@@ -40,7 +40,7 @@ Cursor turns the relative `logo` path into a raw.githubusercontent.com URL at th
 
 What the plugin installs:
 
-- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from the marketplace entry. The [tool list](../plugins/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
+- The `logo-com` MCP server at `https://mcp.logo.com/mcp`, from the marketplace entry. The [tool list](../plugins/cursor/logo-com/README.md#tools) includes `import_logo` for automatic saving and `get_logo_import` for progress.
 - The `create-logo`, `import-logo` and `build-website` skills, from `skills/`.
 
 ### Example prompts
@@ -107,7 +107,7 @@ Checked on 2026-12-22 against the [submission checklist](https://cursor.com/docs
 | `description` explains the plugin's purpose | Pass |
 | Every component has valid files and frontmatter | Pass. `create-logo`, `import-logo` and `build-website` each have `name` and `description`. |
 | Logo committed and referenced by relative path | Draft uses `assets/cursor-logo.png` |
-| `README.md` documents usage and configuration | Pass. `plugins/logo-com/README.md` |
+| `README.md` documents usage and configuration | Pass. `plugins/cursor/logo-com/README.md` |
 | Agent Plugins conform to the Agent Plugins schemas | Not applicable. This is a Cursor Plugin, not an Agent Plugin with a root `plugin.json`. |
 | Every `${VAR}` in the MCP config is declared in the manifest | Not applicable. It has no variables. |
 | Manifest paths are relative, with no `..` or absolute paths | Pass |

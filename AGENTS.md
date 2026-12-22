@@ -4,20 +4,18 @@ This public repo publishes LOGO.com's plugins for Claude, for Codex and ChatGPT,
 
 ## Status
 
-The plugin package and all three marketplaces exist. LOGO.com is listed in Claude's directory and in ChatGPT. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. The Cursor Marketplace application is waiting for review. Listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
+Each store has its own copy of the plugin, and all three marketplaces exist. LOGO.com is listed in Claude's directory and in ChatGPT. The plugin installs locally in Claude Code and Codex, and Cursor loads a local copy. The Cursor Marketplace and Google Antigravity applications are waiting for review. Listing materials are in `submissions/`. Change the package with the `build-plugin` skill.
 
 ## Target layout
 
 | Path | Purpose |
 | --- | --- |
-| `plugins/logo-com/.claude-plugin/plugin.json` | Claude manifest |
-| `plugins/logo-com/.codex-plugin/plugin.json` | Codex and ChatGPT manifest |
-| `plugins/logo-com/.cursor-plugin/plugin.json` | Cursor manifest, which Grok Bot also uses. |
-| `plugins/logo-com/.antigravity-plugin/plugin.json` | Google Antigravity manifest |
-| `plugins/logo-com/mcp_config.json` | The same MCP server for Antigravity, which ignores `.mcp.json` |
-| `plugins/logo-com/.mcp.json` | The MCP server the Claude and Codex manifests point at |
-| `plugins/logo-com/assets/` | The one icon every manifest uses. Claude's directory refuses a plugin with any other image. |
-| `plugins/logo-com/skills/` | Skills shipped to end users, if any |
+| `plugins/logo-com/` | Claude's copy, with `.claude-plugin/plugin.json`. Claude's submission is tied to this path. |
+| `plugins/codex/logo-com/` | The Codex and ChatGPT copy, with `.codex-plugin/plugin.json` |
+| `plugins/cursor/logo-com/` | Cursor's copy, with `.cursor-plugin/plugin.json`. Grok Bot also uses it. |
+| `plugins/antigravity/logo-com/` | Google Antigravity's copy, with `.antigravity-plugin/plugin.json` |
+| `.mcp.json` in a copy | The MCP server. Antigravity's copy has `mcp_config.json` instead. |
+| `README.md`, `skills/` and `assets/` in a copy | The user docs, the end-user skills and the one icon. They're identical in every copy. |
 | `.claude-plugin/marketplace.json` | Claude Code marketplace for this repo |
 | `.agents/plugins/marketplace.json` | Codex marketplace for this repo |
 | `.cursor-plugin/marketplace.json` | Cursor marketplace for this repo. Its `logo-com` entry holds the same MCP server with Cursor's `placement` field. |
@@ -29,6 +27,9 @@ The plugin package and all three marketplaces exist. LOGO.com is listed in Claud
 
 - This repo is public. Never commit secrets, tokens, reviewer credentials, customer data or internal URLs. Give reviewer credentials only to the store, in the way its current docs describe.
 - The plugin's `name`, `logo-com`, is permanent once published, because users install it under that name. Change `displayName` to relabel it.
+- Put no other store's files in `plugins/logo-com`. Claude's directory refuses a new plugin when any file besides its own manifest names the icon.
+- Change `README.md`, `skills/` and `assets/` in every copy together. `build-plugin` has the command that checks they match.
+- Keep `plugins/logo-com/assets/cursor-logo.png` where it is. Cursor's application and the published MCP Registry listing link to it.
 - Keep `https://mcp.logo.com/mcp` as the MCP URL. OpenAI fixes a plugin's MCP origin when it's published.
 - Tool names, descriptions and annotations come from the server. Fix them in the server, not by describing different behaviour here.
 
