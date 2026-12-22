@@ -6,7 +6,7 @@ Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your bra
 
 Attach a PNG, JPEG, WebP or SVG under 10 MB and give your business name. If your app can't pass the image, attach the exported file or share a direct HTTPS link to it. In Claude, use a direct link. The link must open the image itself without redirects.
 
-**Importing automatically saves your logo and creates a public brand profile.** Only include contact details and social links you want to share publicly. You can also add a slogan, industry, up to five hex colors, a background color, up to ten font families, a business description and brand values.
+**Importing automatically saves your logo and creates a public brand profile.** Only include contact details and social links you want to share publicly, or ask for the profile to be private. You can also add a slogan, industry, up to five hex colors, a background color, up to ten font families, a business description and brand values.
 
 > Import the attached logo for Cedar Bikes. Our slogan is Ride on and our colors are #215946 and #F3B562.
 
@@ -43,9 +43,9 @@ Billing is always read-only. You can see amounts for existing subscriptions and 
 
 ### Make changes
 
-- `import_logo` Save existing artwork with brand details and create a public brand profile. A slow import returns an ID to check.
+- `import_logo` Save existing artwork with brand details and create a brand profile, public unless you ask for it to be private. A slow import returns an ID to check.
 - `generate_logos` Generate up to four editable designs or make variations of an earlier design. Drafts stay unsaved until you choose one.
-- `save_logo_design` Save a selected design within 24 hours of generation and create a public brand profile. Repeating the same save returns the existing logo.
+- `save_logo_design` Save a selected design within 24 hours of generation and create a brand profile, public unless you ask for it to be private. Repeating the same save returns the existing logo.
 - `build_site` Start a private website draft from a business name and brief. Optionally use the branding of a saved logo.
 - `edit_site` Revise an existing website draft.
 - `stop_site_run` Stop a queued or running build or edit. Completed changes stay in the draft.
