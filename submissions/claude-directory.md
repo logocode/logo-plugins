@@ -153,4 +153,4 @@ A plugin with only a connector is complete, but the docs say most product plugin
 
 ## Review outcome
 
-Connector: listed. Plugin bundle: version `ccb5b48` refused on 2026-12-22 with "Images or fonts that can't be checked". Record reviewer feedback here.
+Connector: listed. Plugin bundle: versions `ccb5b48` and `2c49303` refused on 2026-12-22 with "Images or fonts that can't be checked". The first had extra images. In the second, the other stores' manifests still named the icon, so each store now has its own folder. Record reviewer feedback here.

@@ -9,7 +9,7 @@
       "name": "logo-com",
       "source": {
         "source": "local",
-        "path": "./plugins/logo-com"
+        "path": "./plugins/codex/logo-com"
       },
       "description": "Import or design a logo, build a website and manage domains with LOGO.com.",
       "policy": {

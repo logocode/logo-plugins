@@ -1,6 +1,6 @@
 # LOGO.com OpenAI review materials
 
-Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Submitted for review on 2026-12-22. The [Codex manifest](../plugins/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Submitted and approved on 2026-12-22. The [Codex manifest](../plugins/codex/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 
@@ -25,7 +25,7 @@ Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or 
 
 ## Capabilities and limits
 
-The [README](../plugins/logo-com/README.md#tools) lists the 26 server tools. The two additions use the existing account and organization. A read-only connection can check an owned import. Saving requires write access, a role that can create logos and room under the saved logo limit. Conversion can consume AI allowance.
+The [README](../plugins/codex/logo-com/README.md#tools) lists the 26 server tools. The two additions use the existing account and organization. A read-only connection can check an owned import. Saving requires write access, a role that can create logos and room under the saved logo limit. Conversion can consume AI allowance.
 
 | Tool | Read only | Destructive | Open world | Idempotent |
 | --- | --- | --- | --- | --- |

@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "logo-com",
-      "source": "./plugins/logo-com",
+      "source": "./plugins/cursor/logo-com",
       "description": "Import or design a logo, build a website and manage domains with LOGO.com.",
       "mcpServers": {
         "logo-com": {
