@@ -102,7 +102,7 @@ Fix, in the server on 2026-12-04: the two scopes were removed. A connection is o
 
 Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped because it was submitted from outside this repository.
 
-Compared with 0.1.9, which published, it had a `review.prompts` list, which OpenAI's field reference does not include, and no root `mcp.json`. Version 0.1.13 removed the list, restored the file and published. It is not known which of the two mattered, so keep both as they are.
+Compared with 0.1.9, which published, 0.1.12 had a `review.prompts` list, which OpenAI's field reference does not include, and no root `mcp.json`. Version 0.1.13 removed the list, restored the file and published. It is not known which of the two mattered, so keep both as they are.
 
 ## Package handoff
 
