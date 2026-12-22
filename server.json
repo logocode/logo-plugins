@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.logo/logo-maker",
+  "name": "com.logo/mcp",
   "title": "LOGO.com",
   "description": "Logo maker and website builder. Design or import a logo, build a website and find a domain name.",
   "version": "1.0.0",

@@ -1,12 +1,12 @@
 # LOGO.com MCP Registry listing
 
-Status: **NOT PUBLISHED.** Only a person publishes, after confirming the name.
+Status: **NOT PUBLISHED.** Only a person publishes.
 
 The [MCP Registry](https://registry.modelcontextprotocol.io) is the public list of MCP servers that other directories copy from. The listing is [`server.json`](../server.json) at the root of this repo. It covers the remote server at `https://mcp.logo.com/mcp`, not the plugin package. `repository` points here because the server's own code is private. The registry is [in preview](https://modelcontextprotocol.io/registry/about), so its format can still change.
 
 ## Name
 
-`com.logo/logo-maker`. Registry search matches the name only, not the title or description. Changing the name later means publishing a second listing and retiring the first.
+`com.logo/mcp`. It names no feature, so it stays true as the server gains tools. Registry search matches the name only, not the title or description, so searches for `logo` find it and searches for `website` don't. Changing the name later means publishing a second listing and retiring the first.
 
 The `com.logo/` part requires proof that we own `logo.com`.
 
