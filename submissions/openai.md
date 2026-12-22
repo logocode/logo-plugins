@@ -1,13 +1,13 @@
 # LOGO.com OpenAI review materials
 
-Draft 0.1.12 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Submitted and approved on 2026-12-22. The [Codex manifest](../plugins/codex/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Draft 0.1.13 for the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Version 0.1.9 is live. Version 0.1.12 was approved on 2026-12-22 but the portal would not publish it; see [Review history](#review-history). The [Codex manifest](../plugins/codex/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 
 | Field | Value |
 | --- | --- |
 | Plugin identifier | `logo-com` |
-| Package version | `0.1.12` |
+| Package version | `0.1.13` |
 | Display name | LOGO.com |
 | Subtitle | Logos, websites & domains |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
@@ -93,16 +93,19 @@ Latest direct checks on 2026-10-30 used the dedicated reviewer account:
 | Date | Version | Outcome |
 | --- | --- | --- |
 | 2026-12-04 | 0.1.5 | Rejected under guideline 1.2a, "Plugins must behave predictably and reliably". The reviewer could not establish the MCP connection through either the developer-provided URL or the app URL. |
+| 2026-12-22 | 0.1.12 | Approved, then **Publish** failed three times with "Invalid plugin bundle." and no reason. |
 
-Cause: ChatGPT asks the authorization server only for identity scopes (`openid`, `email`, `profile`, `offline_access`). The server then required one of two scopes of its own to bind the user's organization, so sign-in and consent succeeded and the token request was refused. Nothing in the package was wrong.
+Cause of the 0.1.5 rejection: ChatGPT asks the authorization server only for identity scopes (`openid`, `email`, `profile`, `offline_access`). The server then required one of two scopes of its own to bind the user's organization, so sign-in and consent succeeded and the token request was refused. Nothing in the package was wrong.
 
 Fix, in the server on 2026-12-04: the two scopes were removed. A connection is one permission that covers all eight tools and is bound to the organization shown at sign-in. The 401 challenge and the protected resource metadata name no scope. On the same day a fresh ChatGPT connection added by server URL signed in on the first attempt and ran `get_account`, `list_logos` and `generate_logos`.
 
 Version 0.1.6 changes only the version and the release notes. 0.1.5 is skipped because it was submitted from outside this repository.
 
+The cause of the 0.1.12 failure is not known. Compared with 0.1.9, which published, it had a `review.prompts` list, which OpenAI's field reference does not include, and no root `mcp.json`. Version 0.1.13 removes the list and restores the file. If it also fails to publish, contact OpenAI support instead of changing the package again.
+
 ## Package handoff
 
-Zip one `logo-com` folder with `.codex-plugin/`, `.mcp.json`, `README.md`, `skills/` and the icon, then choose **Upload new version** in the portal. On 2026-12-22 the portal accepted this layout as an update and kept the listing's saved sign-in settings. It rejected a package with only a root `plugin.json` and `mcp.json`.
+Zip one `logo-com` folder with `.codex-plugin/`, `.mcp.json`, `mcp.json`, `README.md`, `skills/` and the icon, then choose **Upload new version** in the portal. On 2026-12-22 the portal accepted this layout, then without `mcp.json`, as an update and kept the listing's saved sign-in settings. It rejected a package with only a root `plugin.json` and `mcp.json`.
 
 Exclude installed account bindings and credentials. Preserve portal-generated app bindings in the existing listing.
 

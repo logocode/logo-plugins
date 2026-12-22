@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: the MCP connector is listed at https://claude.ai/directory/logo-com. The copy below went live on 2026-12-22. The plugin bundle was submitted the same day, and the automatic check refused it for having images besides its icon. The prior portal snapshot was recorded on 2026-12-16.
+Status: the MCP connector is listed at https://claude.ai/directory/logo-com. The copy below went live on 2026-12-22. The plugin bundle, version 0.1.12, was approved and published the same day. The prior portal snapshot was recorded on 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
@@ -153,4 +153,4 @@ A plugin with only a connector is complete, but the docs say most product plugin
 
 ## Review outcome
 
-Connector: listed. Plugin bundle: versions `ccb5b48` and `2c49303` refused on 2026-12-22 with "Images or fonts that can't be checked". The first had extra images. In the second, the other stores' manifests still named the icon, so each store now has its own folder. Record reviewer feedback here.
+Connector: listed. Plugin bundle: `bfb07f6` published on 2026-12-22. Versions `ccb5b48` and `2c49303` were refused that day with "Images or fonts that can't be checked". The first had extra images. In the second, the other stores' manifests still named the icon, so each store now has its own folder. Record reviewer feedback here.

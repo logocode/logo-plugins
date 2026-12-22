@@ -1,6 +1,6 @@
 {
   "name": "logo-com",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available.",
   "author": {
     "name": "LOGO.com",
@@ -101,15 +101,7 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "Billing is read-only. Users can review existing subscriptions, invoices and receipts. Existing renewal amounts and invoiced totals are account records. No tool quotes prices for purchase, links to checkout, processes a payment, buys, renews or cancels anything. Generating logos and building or editing sites use the existing AI allowance. Converting imported artwork can also use it.",
-        "prompts": [
-          "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
-          "Draft a website for Cedar Bikes, our neighborhood bike repair shop. Keep it private until I ask you to publish.",
-          "Create three new logo ideas for my coffee shop, Bean There.",
-          "Check the progress of the Cedar Bikes import I just started.",
-          "What fonts and colors did you save for Cedar Bikes?",
-          "I want feedback on this logo. Please keep it out of my LOGO.com account."
-        ]
+        "commerce_description": "Billing is read-only. Users can review existing subscriptions, invoices and receipts. Existing renewal amounts and invoiced totals are account records. No tool quotes prices for purchase, links to checkout, processes a payment, buys, renews or cancels anything. Generating logos and building or editing sites use the existing AI allowance. Converting imported artwork can also use it."
       },
       "publication": {
         "release_notes": "Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile unless you ask for a private one. Separate skills cover creating a logo, importing one and building a website."
