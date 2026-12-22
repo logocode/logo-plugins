@@ -1,6 +1,6 @@
 # LOGO.com Claude directory materials
 
-Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The proposed 0.1.10 copy below has not been submitted. The prior portal snapshot was recorded on 2026-12-16.
+Status: the MCP connector is listed at https://claude.ai/directory/logo-com. Whether the plugin bundle has been submitted isn't recorded here. The proposed copy below has not been submitted. The prior portal snapshot was recorded on 2026-12-16.
 
 Claude's directory takes two submissions from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage). Submit the MCP connector for `https://mcp.logo.com/mcp` first, then the plugin bundle from this repo. The bundle's `.mcp.json` already points at the same URL, so people who install both see one set of tools. [Process](https://claude.com/docs/directory/publish)
 
@@ -15,7 +15,7 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 | Field | Limit | Value |
 | --- | --- | --- |
 | Server name | 100 characters | LOGO.com |
-| One-liner | 200 characters | Bring a logo you made in ChatGPT or another AI app to LOGO.com. Use it for a website, business cards and other brand materials, or design a new logo from Claude. |
+| One-liner | 200 characters | Logo maker and website builder. Create a logo design or bring one you made in ChatGPT, get its files, colors and fonts, publish a website and check if a domain name is available. |
 | Categories | 1 to 5 | Creative, Sales and marketing |
 | Documentation URL | | https://github.com/logocode/logo-plugins/tree/main/plugins/logo-com |
 | Privacy policy URL | | https://logo.com/privacy-policy |
@@ -25,13 +25,15 @@ The submitter needs a Pro, Max, Team or Enterprise plan. On Team and Enterprise,
 
 #### Proposed description
 
-Already have a logo? Attach a PNG, JPEG, WebP or SVG under 10 MB, or provide a direct HTTPS link to the image. Tell Claude your business name. Add colors, fonts, a slogan or other brand details if you like.
+LOGO.com is a logo maker and website builder for small businesses. Tell Claude your business name and the style you like, and get up to four editable logo designs to choose from.
 
-LOGO.com turns your artwork into editable vector shapes, saves the logo and gives you a preview and editor link. Importing creates a public brand profile. Only include contact details and social links you want to share publicly.
+Already have a logo, perhaps one you made in ChatGPT or another AI app? Give Claude your business name and a direct HTTPS link to the image. PNG, JPEG, WebP and SVG files under 10 MB work. LOGO.com turns the artwork into editable vector shapes and saves it with any colors, fonts and slogan you add.
 
-You can also create new designs, browse saved logos, get brand colors and files, and build a private website draft from a saved logo. Preview the site and publish it when you choose. Check domain availability, website and email setup, your plan and remaining AI usage.
+Saving or importing a logo creates a public brand profile. Only include contact details and social links you want to share publicly.
 
-Sign in to LOGO.com and choose an organization. Choose View and make changes to import. Your plan and role apply. Conversion can use AI allowance. Imports count toward your saved logo limit.
+Find your saved logos and get their colors, fonts and files. Build a website or landing page from a short brief or a saved logo, preview the private draft, ask for changes and publish it when you choose. Check whether a domain name is available, connect a domain you own, and check your website and business email setup. You can also see site traffic, form submissions, your plan and remaining AI usage.
+
+Sign in to LOGO.com and choose an organization. Choose View and make changes to create, import or edit. Your role and plan decide what you can do, including which file types you can download and whether you can publish or connect a domain. Designing logos and building or editing websites use your AI allowance. Converting artwork can also use it. Saved logos count toward your plan's limit.
 
 ### Use cases
 
@@ -55,9 +57,9 @@ Every tool has a `title`. Annotations come from the server, so fix flags there, 
 
 ### Example prompts
 
-Proposed first prompt for the next carousel, pending a real test with an attached logo or direct link.
+Proposed first prompt for the next carousel, pending a real test with a working link.
 
-> Import this logo for Cedar Bikes and save #215946 as our brand color.
+> Import the logo at this direct HTTPS image link for Cedar Bikes and save #215946 as our brand color.
 
 The previous carousel follows. Its test results predate logo import.
 

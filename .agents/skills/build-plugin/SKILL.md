@@ -64,11 +64,11 @@ Cursor reads its own manifest from the same package. Grok Bot installs plugins f
 1. **Manifest.** `.cursor-plugin/plugin.json`. Only `name` is required. Set `displayName`, `version`, `description`, `author.name`, `homepage`, `repository`, `license`, `keywords` and `logo`.
    - The reference doesn't list `displayName`, but Cursor's [plugin template](https://github.com/cursor/plugin-template) sets it and Cursor 3.24.9 reads it.
    - `logo` is a path relative to the plugin folder, `assets/cursor-logo.png`. For a marketplace listing, Cursor turns it into a raw.githubusercontent.com URL at the listed commit.
-   - Leave out `mcpServers`, `skills` and the other component paths. A path in the manifest replaces Cursor's discovery for that component.
+   - Set `mcpServers` to `./mcp.json`, so Cursor reads that file and not `.mcp.json`. Leave out `skills` and the other component paths. A path in the manifest replaces Cursor's discovery for that component.
    - Every path must be relative, with no `..`.
    - Cursor 3.24.9 looks for `.cursor-plugin/plugin.json` first and then `.claude-plugin/plugin.json`, so without this file it reads the Claude manifest.
-2. **MCP config.** `mcp.json`, with no dot, at the plugin root. It holds one server, `logo-com`, with only `"url": "https://mcp.logo.com/mcp"`. Cursor infers the transport from the URL. [MCP](https://cursor.com/docs/mcp)
-   - Keep the server name and URL the same as in `.mcp.json`. Cursor 3.24.9 also reads `.mcp.json`, before `mcp.json`, and accepts its `"type": "http"`. If the two disagree, `.mcp.json` wins.
+2. **MCP config.** `mcp.json`, with no dot, at the plugin root. It holds one server, `logo-com`, with `"url": "https://mcp.logo.com/mcp"` and `"placement": "server"`. Cursor infers the transport from the URL. Cursor's public docs don't cover `placement`. Cursor's own [Plaud wrapper](https://github.com/cursor/plugins/blob/main/third_party/plaud/CHANGELOG.md) says Grok Bot shows no sign-in card without it. [MCP](https://cursor.com/docs/mcp)
+   - Keep the server name and URL the same as in `.mcp.json`. Without the manifest path, Cursor 3.24.9 reads `.mcp.json` first.
    - Add no headers, `auth` block or client ID. Cursor identifies itself with a client ID metadata document or dynamic client registration. The redirect URIs it registers are in `submissions/cursor-marketplace.md`.
 3. **Skills.** Cursor finds each `skills/<name>/SKILL.md`. It needs `name` (kebab-case) and `description` in the frontmatter, which Claude and Codex need anyway.
 4. **Marketplace.** `.cursor-plugin/marketplace.json` needs `name`, `owner.name` and `plugins[]` entries with a unique `name` and a `source` path to the plugin folder. Cursor documents only `name` and `email` for `owner`. The plugin's own manifest overrides the entry's fields.
@@ -82,7 +82,7 @@ Cursor reads its own manifest from the same package. Grok Bot installs plugins f
    ```
    Cursor publishes no JSON schema for its manifest or marketplace. The [Agent Plugins schemas](https://agent-plugins.org/schemas) are for the root `plugin.json` format, which we don't use.
 2. Walk the submission checklist in the reference and record the result in `submissions/cursor-marketplace.md`.
-3. Install a local copy, then open **Customize** in Cursor and check for LOGO.com, the `create-logo` skill and the `logo-com` MCP server. [Test locally](https://cursor.com/docs/plugins#test-plugins-locally)
+3. Install a local copy, then open **Customize** in Cursor and check for LOGO.com, the three skills and the `logo-com` MCP server. [Test locally](https://cursor.com/docs/plugins#test-plugins-locally)
    ```sh
    mkdir -p ~/.cursor/plugins/local
    cp -R plugins/logo-com ~/.cursor/plugins/local/

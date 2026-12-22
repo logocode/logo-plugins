@@ -1,7 +1,7 @@
 {
   "name": "logo-com",
-  "version": "0.1.10",
-  "description": "Bring a logo from ChatGPT or another AI app to LOGO.com for brand assets, websites and business cards. Import your artwork or design a new logo. Build and preview websites, check domains and review your account.",
+  "version": "0.1.11",
+  "description": "LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available.",
   "author": {
     "name": "LOGO.com",
     "url": "https://logo.com"
@@ -19,14 +19,20 @@
     "website logo",
     "logo import",
     "upload logo",
-    "brand kit"
+    "brand kit",
+    "logo design",
+    "website builder",
+    "website",
+    "landing page",
+    "domain name",
+    "domain availability"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "LOGO.com",
     "shortDescription": "Logos, websites & domains",
-    "longDescription": "Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards.\n\nAttach your logo or share a direct HTTPS image link and give your business name. Add your slogan, colors, fonts and other brand details if you like. LOGO.com converts the artwork to editable vector shapes and saves it to your account. You get a preview and an editor link.\n\nImporting creates a public brand profile. Contact details and social links you include may appear there. Only share details you want made public.\n\nGenerate up to four editable logo concepts, try variations of an earlier design and save a favorite to your account. Search saved logos by business name or browse them by page. Get colors, fonts and available downloads, including transparent files, favicons, social images and ZIP files.\n\nStart a private website draft from a brief or a saved logo. Edit and preview it, then publish when you ask. Search sites by name or subdomain and page through the results. Check traffic and review form submissions. Your plan determines whether traffic and form answers are available.\n\nSearch for domain names and check website and email setup. For domains managed by LOGO.com, preview missing Domain Name System (DNS) records and approve adding them. This repair never changes or removes existing records. Connecting a domain to a website is a separate action that can replace records.\n\nCheck your AI usage, review existing subscriptions and invoices, and get a private link to a receipt. Billing is read-only. You can’t buy, renew or cancel anything through this connection.\n\nChoose View only to prevent changes or View and make changes to import. Your role and plan apply. Imports count toward your saved logo limit. Image conversion can use your AI allowance. Generating logos and building or editing sites also use that allowance.",
+    "longDescription": "Made a logo in ChatGPT or another AI app? Bring it to LOGO.com to build your brand, create a website and make matching business cards.\n\nAttach your logo or share a direct HTTPS image link and give your business name. Add your slogan, colors, fonts and other brand details if you like. LOGO.com converts the artwork to editable vector shapes and saves it to your account. You get a preview and an editor link.\n\nImporting creates a public brand profile. Contact details and social links you include may appear there. Only share details you want made public.\n\nUse LOGO.com as a logo maker. Generate up to four editable logo designs, try variations of an earlier design and save a favorite to your account. Search saved logos by business name or browse them by page. Get colors, fonts and available downloads, including transparent files, favicons, social images and ZIP files.\n\nUse the website builder to start a private draft from a brief or a saved logo. Edit and preview it, then publish when you ask. Search sites by name or subdomain and page through the results. Check traffic and review form submissions. Your plan determines whether traffic and form answers are available.\n\nSearch for domain names and check website and email setup. For domains managed by LOGO.com, preview missing Domain Name System (DNS) records and approve adding them. This repair never changes or removes existing records. Connecting a domain to a website is a separate action that can replace records.\n\nCheck your AI usage, review existing subscriptions and invoices, and get a private link to a receipt. Billing is read-only. You can’t buy, renew or cancel anything through this connection.\n\nChoose View only to prevent changes or View and make changes to import. Your role and plan apply. Imports count toward your saved logo limit. Image conversion can use your AI allowance. Generating logos and building or editing sites also use that allowance.",
     "developerName": "LOGO.com",
     "category": "Creativity",
     "capabilities": [],
@@ -36,7 +42,7 @@
     "termsOfServiceURL": "https://logo.com/terms-and-conditions",
     "defaultPrompt": [
       "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
-      "Use my saved Cedar Bikes logo to draft a website for our bike repair shop. Keep it private.",
+      "Draft a website for Cedar Bikes, our neighborhood bike repair shop. Keep it private until I ask you to publish.",
       "Create three new logo ideas for my coffee shop, Bean There."
     ],
     "brandColor": "#1890FF",
@@ -98,7 +104,7 @@
         "commerce_description": "Billing is read-only. Users can review existing subscriptions, invoices and receipts. Existing renewal amounts and invoiced totals are account records. No tool quotes prices for purchase, links to checkout, processes a payment, buys, renews or cancels anything. Generating logos and building or editing sites use the existing AI allowance. Converting imported artwork can also use it.",
         "prompts": [
           "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
-          "Use my saved Cedar Bikes logo to draft a website for our bike repair shop. Keep it private.",
+          "Draft a website for Cedar Bikes, our neighborhood bike repair shop. Keep it private until I ask you to publish.",
           "Create three new logo ideas for my coffee shop, Bean There.",
           "Check the progress of the Cedar Bikes import I just started.",
           "What fonts and colors did you save for Cedar Bikes?",
@@ -106,7 +112,7 @@
         ]
       },
       "publication": {
-        "release_notes": "Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile."
+        "release_notes": "Bring logos made in ChatGPT or another AI app to LOGO.com with an attachment or direct image link. Save brand details alongside the artwork, check progress and open the result in the editor. Imports create a public brand profile. Separate skills cover creating a logo, importing one and building a website."
       }
     }
   }

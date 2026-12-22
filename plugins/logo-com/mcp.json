@@ -1,7 +1,8 @@
 {
   "mcpServers": {
     "logo-com": {
-      "url": "https://mcp.logo.com/mcp"
+      "url": "https://mcp.logo.com/mcp",
+      "placement": "server"
     }
   }
 }
