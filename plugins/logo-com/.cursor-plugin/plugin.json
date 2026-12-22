@@ -28,5 +28,10 @@
     "domain availability"
   ],
   "logo": "assets/cursor-logo.png",
-  "mcpServers": "./mcp.json"
+  "mcpServers": {
+    "logo-com": {
+      "url": "https://mcp.logo.com/mcp",
+      "placement": "server"
+    }
+  }
 }
