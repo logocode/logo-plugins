@@ -58,9 +58,9 @@ Every tool has a `title`. Annotations come from the server, so fix flags there, 
 
 ### Example prompts
 
-Proposed for the next carousel. Someone who has just connected often has no saved logo, website or domain, so the first two work without any. The first needs a run on the reviewer account and a new screenshot.
+Proposed for the next carousel. Someone who has just connected often has no saved logo, website or domain, so the first two work without any. The first needs a run on the reviewer account and a new screenshot. Keep "Use LOGO.com" in it: on 2026-12-23 the same request without it made Claude draw the logos with Claude Design instead of calling LOGO.com.
 
-1. Create three new logo ideas for my coffee shop, Bean There.
+1. Use LOGO.com to create three logo ideas for my coffee shop, Bean There.
 2. Can you draft a website for Cedar & Spoke, a neighborhood bike repair shop, and show me a preview before it goes live?
 3. Can you show me my saved logos and pull up the colors, fonts, and download files?
 
