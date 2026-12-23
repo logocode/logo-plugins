@@ -58,7 +58,13 @@ Every tool has a `title`. Annotations come from the server, so fix flags there, 
 
 ### Example prompts
 
-Proposed first prompt for the next carousel, pending a real test with a working link.
+Proposed for the next carousel. Someone who has just connected often has no saved logo, website or domain, so the first two work without any. The first needs a run on the reviewer account and a new screenshot.
+
+1. Create three new logo ideas for my coffee shop, Bean There.
+2. Can you draft a website for Cedar & Spoke, a neighborhood bike repair shop, and show me a preview before it goes live?
+3. Can you show me my saved logos and pull up the colors, fonts, and download files?
+
+Add this import prompt once it has been tested with a working link:
 
 > Import the logo at this direct HTTPS image link for Cedar Bikes and save #215946 as our brand color.
 

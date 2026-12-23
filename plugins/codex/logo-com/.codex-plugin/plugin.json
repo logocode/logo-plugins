@@ -1,6 +1,6 @@
 {
   "name": "logo-com",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "LOGO.com is a logo maker and website builder. Create a logo design from a short brief, or bring a logo from ChatGPT or another AI app. Build, preview and publish a website, and check whether a domain name is available.",
   "author": {
     "name": "LOGO.com",
@@ -41,9 +41,9 @@
     "privacyPolicyURL": "https://logo.com/privacy-policy",
     "termsOfServiceURL": "https://logo.com/terms-and-conditions",
     "defaultPrompt": [
-      "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946.",
+      "Create three new logo ideas for my coffee shop, Bean There.",
       "Draft a website for Cedar Bikes, our neighborhood bike repair shop. Keep it private until I ask you to publish.",
-      "Create three new logo ideas for my coffee shop, Bean There."
+      "Import this logo I made in ChatGPT for Cedar Bikes. Our brand color is #215946."
     ],
     "brandColor": "#1890FF",
     "composerIcon": "./assets/cursor-logo.png",
