@@ -1,13 +1,13 @@
 # LOGO.com OpenAI review materials
 
-Version 0.1.13 of the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Published on 2026-12-22, replacing 0.1.9. Version 0.1.12 was approved but never went live; see [Review history](#review-history). The [Codex manifest](../plugins/codex/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
+Version 0.1.14 of the [existing ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6ac6e564a0e88191a1b3b53c49ad5fb7). Published on 2026-12-23, replacing 0.1.13. Version 0.1.12 was approved but never went live; see [Review history](#review-history). The [Codex manifest](../plugins/codex/logo-com/.codex-plugin/plugin.json) contains the listing, prompts, cases and release notes. Keep the existing plugin identity and OAuth connection.
 
 ## Listing
 
 | Field | Value |
 | --- | --- |
 | Plugin identifier | `logo-com` |
-| Package version | `0.1.14`, not yet submitted. `0.1.13` is live. |
+| Package version | `0.1.14` |
 | Display name | LOGO.com |
 | Subtitle | Logos, websites & domains |
 | Developer name | LOGO.com; confirm the matching verified identity in the portal |
@@ -95,6 +95,7 @@ Latest direct checks on 2026-10-30 used the dedicated reviewer account:
 | 2026-12-04 | 0.1.5 | Rejected under guideline 1.2a, "Plugins must behave predictably and reliably". The reviewer could not establish the MCP connection through either the developer-provided URL or the app URL. |
 | 2026-12-22 | 0.1.12 | Approved, then **Publish** failed three times with "Invalid plugin bundle." and no reason. |
 | 2026-12-22 | 0.1.13 | Approved and published. |
+| 2026-12-23 | 0.1.14 | Approved within minutes and published. |
 
 Cause of the 0.1.5 rejection: ChatGPT asks the authorization server only for identity scopes (`openid`, `email`, `profile`, `offline_access`). The server then required one of two scopes of its own to bind the user's organization, so sign-in and consent succeeded and the token request was refused. Nothing in the package was wrong.
 
